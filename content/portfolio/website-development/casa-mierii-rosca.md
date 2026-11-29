@@ -2,7 +2,7 @@
 title: "casa mierii roșca"
 clientSlug: "casa-mierii-rosca"
 date: "2026-11-15"
-url: "https://casamierii.ro/"
+url: "https://casamieriirosca.ro/"
 thumbnail: "/clients/casa-mierii-rosca/showcase.jpg"
 stack: ["woocommerce"]
 featured: true

@@ -18,7 +18,7 @@ export const services: Service[] = [
     description: "rapide, adaptate pe telefon, făcute să aducă clienți.",
     startingPrice: 200,
     currency: "EUR",
-    image: "/images/services/web.png",
+    image: "/images/services/web.jpg",
     features: [
       "design adaptat pentru telefon, tabletă și desktop",
       "optimizare seo și meta tags",
@@ -39,7 +39,7 @@ export const services: Service[] = [
     description: "o singură aplicație, pe android și ios.",
     startingPrice: 800,
     currency: "EUR",
-    image: "/images/services/mobile.png",
+    image: "/images/services/mobile.jpg",
     features: [
       "o aplicație pentru ios și android",
       "notificări push",
@@ -81,7 +81,7 @@ export const services: Service[] = [
     description: "logo, culori, tipografie și manual de brand.",
     startingPrice: 100,
     currency: "EUR",
-    image: "/images/services/branding.png",
+    image: "/images/services/branding.jpg",
     features: [
       "logo și variante de logo",
       "paletă de culori",
@@ -102,7 +102,7 @@ export const services: Service[] = [
     description: "acoperire profesionistă pentru orice ocazie.",
     startingPrice: 100,
     currency: "EUR",
-    image: "/images/services/photography.png",
+    image: "/images/services/photography.jpg",
     features: [
       "acoperire eveniment de mai multe ore",
       "livrare rapidă",
@@ -123,7 +123,7 @@ export const services: Service[] = [
     description: "producție cinematică, de la concept la montaj final.",
     startingPrice: 100,
     currency: "EUR",
-    image: "/images/services/videography.png",
+    image: "/images/services/videography.jpg",
     features: [
       "filmare evenimente",
       "clipuri promoționale",
