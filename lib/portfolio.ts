@@ -80,6 +80,10 @@ const contentBase = path.join(process.cwd(), 'content', 'portfolio');
  *  never listed as client work or in the public portfolio. */
 const OWN_BRAND_SLUG = 'akashic-dreams';
 
+/** Services whose portfolio we are not showing yet. The content files stay in
+ *  place; they simply are not surfaced until there is better material. */
+const HIDDEN_PORTFOLIO_SERVICES = new Set(['photography', 'videography']);
+
 function parseMarkdownFiles(serviceSlug: string) {
   const dir = path.join(contentBase, serviceSlug);
   if (!fs.existsSync(dir)) return [];
@@ -213,6 +217,7 @@ const builders: Record<ServiceSlug, () => PortfolioItem[]> = {
 export function getPortfolioByService(serviceSlug: string): PortfolioItem[] {
   const builder = builders[serviceSlug as ServiceSlug];
   if (!builder) return [];
+  if (HIDDEN_PORTFOLIO_SERVICES.has(serviceSlug)) return [];
 
   try {
     return builder()
@@ -265,6 +270,7 @@ export interface ClientWithPortfolio {
   icon?: string;
   website?: string;
   showcase?: string;
+  social?: { facebook?: string; instagram?: string; tiktok?: string };
   services: { serviceSlug: string; serviceTitle: string; items: PortfolioItem[] }[];
 }
 
@@ -302,6 +308,7 @@ export function getAllClientsWithPortfolio(): ClientWithPortfolio[] {
       icon: client.icon,
       website: client.website,
       showcase: client.showcase,
+      social: client.social,
       services: serviceEntries.map((e) => ({
         serviceSlug: e.serviceSlug,
         serviceTitle: serviceNameMap[e.serviceSlug] || e.serviceSlug.replace(/-/g, ' '),

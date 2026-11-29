@@ -10,6 +10,8 @@ export interface Client {
   website?: string;
   /** 4:3 showcase image (1024x768) collecting the work done for this client */
   showcase?: string;
+  /** social profiles we run for them, shown when there is no website */
+  social?: { facebook?: string; instagram?: string; tiktok?: string };
 }
 
 const clientsDirectory = path.join(process.cwd(), 'content', 'clients');
@@ -42,8 +44,13 @@ export function getClientBySlug(slug: string): Client | null {
     const client: Client = {
       slug,
       name: data.name || slug.replace(/-/g, ' '),
-      icon: data.icon,
+      // Only expose an icon that actually exists on disk
+      icon: publicFileExists(data.icon) ? data.icon : undefined,
       website: data.website,
+      social:
+        data.facebook || data.instagram || data.tiktok
+          ? { facebook: data.facebook, instagram: data.instagram, tiktok: data.tiktok }
+          : undefined,
       // Only expose the showcase once the file actually exists, so a client
       // without artwork yet falls back to the logo tile instead of a broken image
       showcase: publicFileExists(data.showcase) ? data.showcase : undefined,
