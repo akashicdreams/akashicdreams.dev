@@ -74,7 +74,7 @@ function getCardLink(item: PortfolioItem): string | undefined {
     case 'website-development':
       return item.url;
     case 'mobile-application':
-      return item.website || item.github;
+      return item.playStore || item.appStore || item.website || item.github;
     case 'photography':
       return `/services/photography`;
     case 'videography':
@@ -222,6 +222,20 @@ function StandardCard({ item, index }: { item: PortfolioItem; index: number }) {
           <p className="text-xs text-[var(--muted)] mt-1 lowercase line-clamp-2 leading-relaxed">
             {item.description.toLowerCase()}
           </p>
+        )}
+        {item.type === 'mobile-application' && (item.playStore || item.appStore) && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            {item.playStore && (
+              <span className="text-[10px] px-2.5 py-1 rounded-full border border-[var(--border)] lowercase tracking-wider text-[var(--muted)]">
+                google play
+              </span>
+            )}
+            {item.appStore && (
+              <span className="text-[10px] px-2.5 py-1 rounded-full border border-[var(--border)] lowercase tracking-wider text-[var(--muted)]">
+                app store
+              </span>
+            )}
+          </div>
         )}
       </div>
     </>

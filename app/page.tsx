@@ -2,7 +2,6 @@ import { EditorialHero } from '@/components/home/editorial-hero';
 import { WorkShowcase } from '@/components/home/work-showcase';
 import { WhoWeAre } from '@/components/home/who-we-are';
 import { ServicesPillars } from '@/components/home/services-pillars';
-import { ProcessSection } from '@/components/home/process-section';
 import { ClientMarquee } from '@/components/home/client-marquee';
 import { Testimonials } from '@/components/home/testimonials';
 import { ContactCTA } from '@/components/home/contact-cta';
@@ -26,8 +25,6 @@ export default function HomePage() {
       {/* Services - deep gray block, 3 pillar columns */}
       <ServicesPillars />
 
-      {/* Process steps + values - numbered editorial lists */}
-      <ProcessSection />
 
       {/* Client logos marquee */}
       <ClientMarquee />

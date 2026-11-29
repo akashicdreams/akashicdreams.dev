@@ -7,29 +7,6 @@ import { MatrixRain } from '@/components/ui/matrix-rain';
 import { FloatingParticles } from '@/components/ui/floating-particles';
 import { AsciiArtFigure } from '@/components/ui/ascii-figure';
 
-const values = [
-    {
-        number: '01',
-        title: 'tot de la aceiași oameni',
-        description: 'site, brand, poze și social media, gândite împreună. nu mai coordonezi patru furnizori care nu vorbesc între ei.',
-    },
-    {
-        number: '02',
-        title: 'construim, nu asamblăm',
-        description: 'scriem cod de la zero și ne facem propriile aplicații. nu montăm șabloane cumpărate.',
-    },
-    {
-        number: '03',
-        title: 'vorbim pe înțelesul tău',
-        description: 'fără jargon tehnic. îți explicăm ce facem, de ce, și cât costă, în cuvinte normale.',
-    },
-    {
-        number: '04',
-        title: 'rămânem după livrare',
-        description: 'suport, ajustări și optimizare după lansare. nu dispărem după ce am trimis factura.',
-    },
-];
-
 const team = [
     {
         name: 'șorecău adrian-vasile',
@@ -316,76 +293,6 @@ export function AboutPageClient() {
 
                                     {/* Hover accent */}
                                     <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <SectionDivider />
-
-            {/* ─── THE PHILOSOPHY ─── */}
-            <section className="relative section-pad overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none opacity-[0.03]">
-                    <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 50, repeat: Infinity, ease: 'linear' }}
-                        className="w-full h-full border border-[var(--fg)] rounded-[40%]"
-                    />
-                </div>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none opacity-[0.02]">
-                    <motion.div
-                        animate={{ rotate: -360 }}
-                        transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
-                        className="w-full h-full border border-[var(--fg)] rounded-[35%]"
-                    />
-                </div>
-
-                <div className="relative z-10 px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="flex flex-col items-center text-center mb-28 md:mb-36"
-                    >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            cum lucrăm
-                        </span>
-                        <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
-                            principiile noastre
-                        </h2>
-                    </motion.div>
-
-                    <div className="flex justify-center">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 w-full" style={{ maxWidth: '64rem' }}>
-                            {values.map((value, i) => (
-                                <motion.div
-                                    key={value.number}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: '-30px' }}
-                                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                                    className="group relative border border-[var(--border)] rounded-sm p-10 md:p-12 hover:border-[var(--fg)] transition-all duration-500 overflow-hidden card-glow text-center"
-                                >
-                                    <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[7rem] font-bold text-[var(--fg)] opacity-[0.03] leading-none font-mono select-none pointer-events-none">
-                                        {value.number}
-                                    </span>
-
-                                    <div className="relative z-10">
-                                        <span className="text-xs font-mono text-[var(--muted)] tracking-wider font-semibold block mb-5">
-                                            {value.number}
-                                        </span>
-                                        <h3 className="text-xl md:text-2xl font-bold lowercase tracking-tight mb-5">
-                                            {value.title}
-                                        </h3>
-                                        <p className="text-sm text-[var(--muted)] lowercase leading-relaxed">
-                                            {value.description}
-                                        </p>
-                                    </div>
-
-                                    <div className="absolute bottom-0 left-0 w-full h-px bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                                 </motion.div>
                             ))}
                         </div>
