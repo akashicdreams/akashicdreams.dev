@@ -29,6 +29,7 @@ export interface SocialMediaProject extends BasePortfolioItem {
     facebook?: string;
     instagram?: string;
     tiktok?: string;
+    linkedin?: string;
   };
   embeds: string[];
 }
@@ -37,6 +38,8 @@ export interface MobileAppProject extends BasePortfolioItem {
   type: 'mobile-application';
   github?: string;
   website?: string;
+  playStore?: string;
+  appStore?: string;
   thumbnail?: string;
   stack?: string[];
 }
@@ -139,6 +142,7 @@ function buildSocialMediaProjects(): SocialMediaProject[] {
       facebook: data.facebook,
       instagram: data.instagram,
       tiktok: data.tiktok,
+      linkedin: data.linkedin,
     },
     embeds: data.embeds || [],
   }));
@@ -155,6 +159,8 @@ function buildMobileAppProjects(): MobileAppProject[] {
     featured: data.featured ?? false,
     github: data.github,
     website: data.website || data.demo,
+    playStore: data.playStore,
+    appStore: data.appStore,
     thumbnail: data.thumbnail,
     stack: data.stack,
   }));
@@ -270,7 +276,7 @@ export interface ClientWithPortfolio {
   icon?: string;
   website?: string;
   showcase?: string;
-  social?: { facebook?: string; instagram?: string; tiktok?: string };
+  social?: { facebook?: string; instagram?: string; tiktok?: string; linkedin?: string };
   services: { serviceSlug: string; serviceTitle: string; items: PortfolioItem[] }[];
 }
 

@@ -19,6 +19,7 @@ const platformColors: Record<string, string> = {
   facebook: '#1877F2',
   instagram: '#E4405F',
   tiktok: '#69C9D0',
+  linkedin: '#0A66C2',
 };
 
 function PlatformIcon({ platform }: { platform: string }) {
@@ -39,6 +40,12 @@ function PlatformIcon({ platform }: { platform: string }) {
       return (
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
         </svg>
       );
     default:
@@ -96,7 +103,7 @@ function getItemThumbnail(item: PortfolioItem): string | undefined {
 }
 
 function SocialMediaCard({ item, index }: { item: SocialMediaProject; index: number }) {
-  const platformEntries = Object.entries(item.platforms).filter(([, url]) => url);
+  const platformEntries = Object.entries(item.platforms).filter(([, url]) => url) as [string, string][];
 
   return (
     <motion.div
@@ -104,57 +111,45 @@ function SocialMediaCard({ item, index }: { item: SocialMediaProject; index: num
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ delay: index * 0.08, duration: 0.5 }}
-      className="border border-[var(--border)] rounded-sm overflow-hidden hover:border-[var(--fg)] transition-all duration-500"
+      className="flex flex-col gap-5 p-6 rounded-2xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors duration-500"
     >
-      {/* Client header */}
-      <div className="p-6 md:p-8 border-b border-[var(--border)]">
-        <div className="flex items-center gap-4">
-          {item.clientIcon && (
-            <div className="flex-shrink-0 w-12 h-12 relative border border-[var(--border)] rounded-sm overflow-hidden bg-white">
-              <Image src={item.clientIcon} alt={item.clientName || ''} fill className="object-contain p-1" />
+      <div className="flex items-center gap-4">
+        {item.clientIcon && (
+          <div className="flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden bg-white flex items-center justify-center">
+            <div className="relative w-full h-full p-2">
+              <Image src={item.clientIcon} alt={item.clientName || ''} fill className="object-contain" sizes="56px" />
             </div>
-          )}
-          <h3 className="text-lg md:text-xl font-bold lowercase tracking-tight">
-            {(item.clientName || item.title).toLowerCase()}
-          </h3>
-        </div>
+          </div>
+        )}
+        <h3 className="font-display text-xl md:text-2xl font-bold lowercase tracking-tight min-w-0">
+          {(item.clientName || item.title).toLowerCase()}
+        </h3>
       </div>
 
-      {/* Platform tiles */}
-      <div className="grid grid-cols-1 sm:grid-cols-2">
-        {platformEntries.map(([platform, url]) => (
-          <motion.a
-            key={platform}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ backgroundColor: platformColors[platform] }}
-            className="group/tile relative flex items-center gap-4 px-6 md:px-8 py-6 transition-all duration-500 border-b sm:border-r border-[var(--border)] last:border-b-0 sm:last:border-r-0 sm:odd:border-r sm:even:border-r-0"
-            style={{ backgroundColor: `${platformColors[platform]}15` }}
-          >
-            <div
-              className="flex-shrink-0 w-12 h-12 rounded-sm flex items-center justify-center text-white transition-transform duration-300 group-hover/tile:scale-110"
-              style={{ backgroundColor: platformColors[platform] }}
+      {platformEntries.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3">
+          {platformEntries.map(([platform, url]) => (
+            <a
+              key={platform}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={platform}
+              title={platform}
+              className="w-11 h-11 rounded-full flex items-center justify-center border border-[var(--border)] text-[var(--muted)] transition-all duration-300 hover:text-white hover:border-transparent hover:scale-105"
+              style={{ ['--brand' as string]: platformColors[platform] || 'var(--fg)' }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = platformColors[platform] || 'var(--fg)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '';
+              }}
             >
               <PlatformIcon platform={platform} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <span className="text-base font-bold lowercase tracking-tight block">
-                {platform}
-              </span>
-              <span className="text-xs text-[var(--muted)] lowercase tracking-wider">
-                view profile →
-              </span>
-            </div>
-            <svg
-              className="w-5 h-5 text-[var(--muted)] group-hover/tile:text-[var(--fg)] group-hover/tile:translate-x-1 transition-all duration-300"
-              fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </motion.a>
-        ))}
-      </div>
+            </a>
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -378,7 +373,7 @@ export function PortfolioOverviewClient({ portfolioByService, services }: Portfo
                       href={`/services/${service.slug}`}
                       className="text-xs text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-wider font-semibold"
                     >
-                      view all & details →
+                      vezi toate &amp; detalii →
                     </Link>
                   </motion.div>
 

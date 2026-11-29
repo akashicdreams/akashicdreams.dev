@@ -7,6 +7,8 @@ stack: ["flutter", "firebase", "firestore"]
 thumbnail: "/clients/beear-cars-wash/app-screenshot.png"
 github: "https://github.com/sorecauadrian/beear-cars-wash"
 website: "https://beearcarswash.ro/"
+playStore: "https://play.google.com/store/apps/details?id=com.beear.carswash"
+appStore: "https://apps.apple.com/ro/app/beear-cars-wash/id6760964460?l=ro"
 featured: true
 ---
 
