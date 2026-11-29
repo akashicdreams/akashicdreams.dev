@@ -1,20 +1,14 @@
 import { Metadata } from 'next';
-import { getAllPortfolioItems } from '@/lib/portfolio';
-import { services } from '@/lib/services';
-import { PortfolioOverviewClient } from '@/components/portfolio/portfolio-overview-client';
+import { getAllClientsWithPortfolio } from '@/lib/portfolio';
+import { PortfolioGrid } from '@/components/portfolio/portfolio-grid';
 
 export const metadata: Metadata = {
     title: 'portofoliu',
-    description: 'proiectele noastre: site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media.',
+    description: 'proiectele noastre: site-uri, aplicații mobile, identitate vizuală și social media pentru afaceri din bistrița-năsăud și cluj.',
 };
 
 export default function PortfolioPage() {
-    const portfolioByService = getAllPortfolioItems();
+    const clients = getAllClientsWithPortfolio();
 
-    return (
-        <PortfolioOverviewClient
-            portfolioByService={portfolioByService}
-            services={services}
-        />
-    );
+    return <PortfolioGrid clients={clients} />;
 }
