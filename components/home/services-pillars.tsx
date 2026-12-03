@@ -38,9 +38,6 @@ export function ServicesPillars() {
                         <h2 className="display-lg lowercase mb-6">
                             ce putem construi împreună?
                         </h2>
-                        <p className="text-lg md:text-xl text-[var(--surface-muted)] lowercase leading-relaxed">
-                            claritate, funcționalitate și rezultate.
-                        </p>
                     </div>
                     <Link href="/services" className="arrow-link text-lg lowercase shrink-0">
                         toate serviciile <span className="arrow">→</span>
