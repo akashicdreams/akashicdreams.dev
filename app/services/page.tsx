@@ -4,7 +4,7 @@ import { ServicesListClient } from '@/components/services/services-list-client';
 
 export const metadata: Metadata = {
     title: 'servicii',
-    description: 'creare site-uri, aplicații mobile, identitate vizuală, fotografie, videografie și administrare social media, pentru afaceri din bistrița-năsăud și cluj.',
+    description: 'creare site-uri, aplicații mobile, identitate vizuală, fotografie, videografie și administrare social media, pentru afaceri din bistrița-năsăud.',
 };
 
 export default function ServicesPage() {

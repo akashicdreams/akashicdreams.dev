@@ -113,7 +113,7 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                         style={{ maxWidth: '56rem' }}
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            about the service
+                            despre serviciu
                         </span>
                         <p className="text-2xl md:text-3xl lg:text-4xl lowercase leading-relaxed text-[var(--fg)] font-light">
                             {service.details}
@@ -219,7 +219,7 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
 
                             <div className="relative z-10 flex flex-col items-center">
                                 <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                                    starting from
+                                    de la
                                 </span>
                                 <div className="mb-4">
                                     <span className="text-7xl md:text-8xl font-bold tracking-tighter">
@@ -230,7 +230,7 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                                     {service.currency}
                                 </span>
                                 <p className="text-sm text-[var(--muted)] lowercase mb-14" style={{ maxWidth: '24rem' }}>
-                                    final pricing depends on project scope and requirements
+                                    costul final depinde de complexitatea proiectului
                                 </p>
                                 <Link
                                     href="/contact"
@@ -260,10 +260,10 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                         className="flex flex-col items-center text-center mb-20"
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            explore more
+                            mai departe
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
-                            other services
+                            alte servicii
                         </h2>
                     </motion.div>
 

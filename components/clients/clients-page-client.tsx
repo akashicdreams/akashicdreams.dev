@@ -71,7 +71,7 @@ export function ClientsPageClient({ clients, serviceMap }: ClientsPageClientProp
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-lg md:text-xl text-[var(--muted)] lowercase text-center"
             >
-              companies and projects we&apos;ve partnered with
+              afacerile cu care lucrăm
             </motion.p>
           </motion.header>
         </div>
@@ -111,7 +111,7 @@ export function ClientsPageClient({ clients, serviceMap }: ClientsPageClientProp
                     {client.name.toLowerCase()}
                   </h2>
                   <span className="text-xs text-[var(--muted)] font-mono tracking-wider mt-1 block">
-                    {client.services.length} {client.services.length === 1 ? 'service' : 'services'}
+                    {client.services.length} {client.services.length === 1 ? 'serviciu' : 'servicii'}
                   </span>
                 </div>
               </div>
@@ -133,7 +133,7 @@ export function ClientsPageClient({ clients, serviceMap }: ClientsPageClientProp
 
         {clients.length === 0 && (
           <div className="text-center py-20">
-            <p className="text-xl text-[var(--muted)] lowercase mb-4">no clients yet.</p>
+            <p className="text-xl text-[var(--muted)] lowercase mb-4">momentan nu avem clienți aici.</p>
             <p className="text-sm text-[var(--muted)]">
               check back later or{' '}
               <Link href="/services" className="underline hover:text-[var(--fg)] transition-colors">

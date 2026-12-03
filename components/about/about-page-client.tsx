@@ -107,7 +107,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.7 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            sunt adrian. construiesc site-uri, aplicații și identități vizuale din sângeorz-băi.
+                            sunt adi. construiesc site-uri, aplicații și identități vizuale din sângeorz-băi.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -140,7 +140,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            akashic dreams este un studio mic din sângeorz-băi, bistrița-năsăud. construim site-uri și aplicații, facem identități vizuale, fotografiem, filmăm și administrăm social media pentru afaceri din județ și din cluj.
+                            akashic dreams este un studio mic din sângeorz-băi, bistrița-năsăud. construim site-uri și aplicații, facem identități vizuale, fotografiem, filmăm și administrăm social media pentru afaceri din județ.
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}

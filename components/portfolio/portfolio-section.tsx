@@ -29,7 +29,7 @@ export function PortfolioSection({ serviceSlug, items }: PortfolioSectionProps) 
           className="flex flex-col items-center text-center mb-28 md:mb-36"
         >
           <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-            our work
+            lucrările noastre
           </span>
           <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
             portfolio

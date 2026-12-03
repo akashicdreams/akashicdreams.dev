@@ -92,14 +92,14 @@ export function PillarToggle({ portfolioByService, services }: PillarToggleProps
                         className="flex flex-col items-center text-center mb-20"
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] mb-8 lowercase font-semibold">
-                            our work
+                            lucrările noastre
                         </span>
                         <h2 className="text-5xl md:text-7xl font-bold lowercase tracking-tighter">
                             portfolio
                         </h2>
                     </motion.div>
                     <div className="text-center py-12 text-[var(--muted)]">
-                        <p className="text-xl lowercase mb-4">coming soon.</p>
+                        <p className="text-xl lowercase mb-4">în curând.</p>
                         <Link href="/services" className="text-sm underline hover:text-[var(--fg)] transition-colors lowercase">
                             explore our services →
                         </Link>
@@ -133,7 +133,7 @@ export function PillarToggle({ portfolioByService, services }: PillarToggleProps
                     className="flex flex-col items-center text-center mb-20"
                 >
                     <span className="text-xs tracking-[0.4em] text-[var(--muted)] mb-8 lowercase font-semibold">
-                        our work
+                        lucrările noastre
                     </span>
                     <h2 className="text-5xl md:text-7xl font-bold lowercase tracking-tighter">
                         portfolio

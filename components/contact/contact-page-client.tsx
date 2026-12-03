@@ -86,7 +86,7 @@ export function ContactPageClient() {
                                 transition={{ duration: 0.8, delay: 0.3 }}
                                 className="block"
                             >
-                                let&apos;s build
+                                hai să vorbim
                             </motion.span>
                             <motion.span
                                 initial={{ opacity: 0, y: 30 }}
@@ -104,7 +104,7 @@ export function ContactPageClient() {
                             transition={{ duration: 0.8, delay: 0.7 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            we&apos;d love to hear about your project
+                            spune-ne ce ai în minte
                         </motion.p>
                     </motion.div>
                 </div>

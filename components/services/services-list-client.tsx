@@ -126,8 +126,7 @@ export function ServicesListClient({ services }: ServicesListClientProps) {
                         soluții care dau formă ideilor tale.
                     </h1>
                     <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
-                        nu doar estetică: claritate, funcționalitate și rezultate. o singură echipă
-                        pentru tot ce arată afacerea ta lumii.
+                        o singură echipă pentru tot ce arată afacerea ta lumii.
                     </p>
                 </motion.header>
 

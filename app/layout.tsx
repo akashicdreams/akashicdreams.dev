@@ -22,7 +22,7 @@ const inter = Inter({
 
 const SITE_TITLE = 'akashic dreams | creare site-uri și aplicații în bistrița-năsăud';
 const SITE_DESCRIPTION =
-  'studio de software și creație din sângeorz-băi. creare site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media pentru afaceri din bistrița-năsăud și cluj. o singură echipă pentru tot.';
+  'studio de software și creație din sângeorz-băi. creare site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media pentru afaceri din bistrița-năsăud.';
 
 export const metadata: Metadata = {
   title: {
@@ -91,7 +91,6 @@ export default function RootLayout({
               },
               areaServed: [
                 { '@type': 'AdministrativeArea', name: 'bistrița-năsăud' },
-                { '@type': 'AdministrativeArea', name: 'cluj' },
               ],
               sameAs: [
                 'https://www.linkedin.com/company/akashic-dreams/',
