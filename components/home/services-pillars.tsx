@@ -4,20 +4,17 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { services } from '@/lib/services';
 
-const pillars: { label: string; blurb: string; slugs: string[] }[] = [
+const pillars: { label: string; slugs: string[] }[] = [
     {
         label: 'dezvoltare',
-        blurb: 'software rapid, funcțional și optimizat.',
         slugs: ['website-development', 'mobile-application'],
     },
     {
         label: 'vizual',
-        blurb: 'identități, imagini și filme care spun o poveste.',
         slugs: ['brand-identity', 'photography', 'videography'],
     },
     {
         label: 'creștere',
-        blurb: 'prezență constantă, adaptată nevoilor tale.',
         slugs: ['social-media-management'],
     },
 ];
@@ -59,12 +56,9 @@ export function ServicesPillars() {
                                 viewport={{ once: true, margin: '-60px' }}
                                 transition={{ duration: 0.6, delay: i * 0.12 }}
                             >
-                                <h3 className="text-2xl md:text-3xl font-bold lowercase tracking-tight mb-3">
+                                <h3 className="text-2xl md:text-3xl font-bold lowercase tracking-tight mb-8">
                                     {pillar.label}
                                 </h3>
-                                <p className="text-sm text-[var(--surface-muted)] lowercase mb-8">
-                                    {pillar.blurb}
-                                </p>
 
                                 <div>
                                     {pillarServices.map((service) => (

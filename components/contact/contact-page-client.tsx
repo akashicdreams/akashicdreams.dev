@@ -344,7 +344,7 @@ export function ContactPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            primești răspuns în 24 până la 48 de ore. discutăm despre ce ai nevoie, stabilim ce presupune proiectul și găsim cea mai bună variantă. fără presiune și fără jargon.
+                            primești răspuns în 24 până la 48 de ore.
                         </motion.p>
                     </motion.div>
                 </div>

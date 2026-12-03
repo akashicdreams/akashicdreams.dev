@@ -12,8 +12,6 @@ interface ServicesListClientProps {
 interface Pillar {
     key: string;
     label: string;
-    tagline: string;
-    blurb: string;
     slugs: string[];
 }
 
@@ -22,22 +20,16 @@ const pillars: Pillar[] = [
     {
         key: 'development',
         label: 'development',
-        tagline: 'site-uri și aplicații rapide, funcționale, optimizate.',
-        blurb: 'punem accent pe viteză, claritate și adaptabilitate, ca produsul tău să arate bine și să performeze la fel de bine.',
         slugs: ['website-development', 'mobile-application'],
     },
     {
         key: 'design',
         label: 'design',
-        tagline: 'identități vizuale și imagini care spun o poveste.',
-        blurb: 'de la logo până la manualul de brand, construim un limbaj vizual coerent, care te face ușor de recunoscut.',
         slugs: ['brand-identity', 'photography', 'videography'],
     },
     {
         key: 'growth',
         label: 'growth',
-        tagline: 'prezență constantă, adaptată nevoilor tale.',
-        blurb: 'conținut gândit lunar, publicat constant, cu rapoarte clare despre ce funcționează și ce nu.',
         slugs: ['social-media-management'],
     },
 ];
@@ -65,16 +57,9 @@ function PillarCard({
             transition={{ duration: 0.6, delay: Math.min(index, 2) * 0.1 }}
             className="on-inverse rounded-[2rem] md:rounded-[2.5rem] bg-[var(--inverse-bg)] text-[var(--inverse-fg)] p-8 md:p-14"
         >
-            <h2 className="font-display font-bold lowercase tracking-tighter leading-[0.95] text-[clamp(2.75rem,9vw,5.5rem)] mb-6">
+            <h2 className="font-display font-bold lowercase tracking-tighter leading-[0.95] text-[clamp(2.75rem,9vw,5.5rem)] mb-10 md:mb-12">
                 {pillar.label}
             </h2>
-
-            <p className="text-xl md:text-2xl font-semibold lowercase mb-4 max-w-2xl">
-                {pillar.tagline}
-            </p>
-            <p className="text-base md:text-lg text-[var(--inverse-muted)] lowercase leading-relaxed max-w-2xl mb-10 md:mb-12">
-                {pillar.blurb}
-            </p>
 
             <ul className="flex flex-col">
                 {items.map((service) => (
@@ -123,7 +108,7 @@ export function ServicesListClient({ services }: ServicesListClientProps) {
                         ce putem crea împreună
                     </p>
                     <h1 className="display-lg lowercase mb-6">
-                        soluții care dau formă ideilor tale.
+                        ce facem.
                     </h1>
                     <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
                         o singură echipă pentru tot ce arată afacerea ta lumii.

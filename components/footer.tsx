@@ -25,86 +25,90 @@ export function Footer() {
                 style={{ background: 'linear-gradient(to right, transparent, var(--border), transparent)' }}
             />
 
-            <div className="container px-6 pt-14 pb-8 md:pt-16 md:pb-10">
-                {/* Top row */}
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 mb-12">
+            <div className="container px-6 pt-16 pb-10 md:pt-20 md:pb-12">
+                {/* Brand */}
+                <div className="flex flex-col items-center text-center gap-5">
+                    <Link href="/" className="flex items-center gap-3 group">
+                        <div className="w-9 h-9 relative flex-shrink-0">
+                            <Image
+                                src="/brand/logo-mark-dark.svg"
+                                alt="akashic dreams"
+                                fill
+                                className="object-contain footer-logo-dark"
+                            />
+                            <Image
+                                src="/brand/logo-mark-light.svg"
+                                alt="akashic dreams"
+                                fill
+                                className="object-contain footer-logo-light"
+                            />
+                        </div>
+                        <span className="font-display text-sm font-bold lowercase tracking-widest group-hover:opacity-70 transition-opacity">
+                            akashic dreams
+                        </span>
+                    </Link>
 
-                    {/* Brand */}
-                    <div className="flex flex-col gap-4">
-                        <Link href="/" className="flex items-center gap-3 group">
-                            <div className="w-8 h-8 relative flex-shrink-0">
-                                <Image
-                                    src="/brand/logo-mark-dark.svg"
-                                    alt="akashic dreams"
-                                    fill
-                                    className="object-contain footer-logo-dark"
-                                />
-                                <Image
-                                    src="/brand/logo-mark-light.svg"
-                                    alt="akashic dreams"
-                                    fill
-                                    className="object-contain footer-logo-light"
-                                />
-                            </div>
-                            <span className="text-sm font-bold lowercase tracking-widest group-hover:opacity-70 transition-opacity">
-                                akashic dreams
-                            </span>
+                    <p className="text-xs text-[var(--muted)] lowercase tracking-wider leading-relaxed">
+                        studio de software și creație
+                        <br />
+                        sângeorz-băi, românia
+                    </p>
+                </div>
+
+                {/* Nav */}
+                <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-12">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            className="font-display text-xs text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-[0.2em] font-semibold"
+                        >
+                            {link.label}
                         </Link>
-                        <p className="text-xs text-[var(--muted)] lowercase tracking-wider leading-relaxed max-w-[220px]">
-                            studio de software și creație<br />
-                            sângeorz-băi, românia
-                        </p>
-                    </div>
+                    ))}
+                </nav>
 
-                    {/* Nav */}
-                    <nav className="flex flex-col sm:flex-row gap-4 sm:gap-8">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="text-xs text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-[0.2em] font-semibold"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </nav>
-
-                    {/* Social */}
-                    <div className="flex items-center gap-3">
-                        {socialLinks.map((link) => (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={link.label}
-                                className="w-9 h-9 flex items-center justify-center border border-[var(--border)] rounded-sm hover:border-[var(--fg)] transition-colors duration-300"
-                            >
-                                <link.icon className="w-4 h-4" />
-                            </a>
-                        ))}
-                    </div>
+                {/* Social */}
+                <div className="flex items-center justify-center gap-3 mt-10">
+                    {socialLinks.map((link) => (
+                        <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.label}
+                            className="w-10 h-10 flex items-center justify-center border border-[var(--border)] rounded-full hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300"
+                        >
+                            <link.icon className="w-4 h-4" />
+                        </a>
+                    ))}
                 </div>
 
                 {/* Bottom row */}
-                <div className="border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <p className="text-[11px] text-[var(--muted)] tracking-wider lowercase">
-                        &copy; {new Date().getFullYear()} akashic dreams. toate drepturile rezervate.
-                    </p>
-                    <div className="flex items-center gap-6">
+                <div className="border-t border-[var(--border)] mt-12 pt-7 flex flex-col items-center gap-3 text-center">
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                         <a
                             href="mailto:admin@akashicdreams.dev"
                             className="text-[11px] text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-wider"
                         >
                             admin@akashicdreams.dev
                         </a>
+                        <a
+                            href="tel:+40741963166"
+                            className="text-[11px] text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-wider"
+                        >
+                            +40 741 963 166
+                        </a>
                         <Link
-                            href="/privacy"
+                            href="/unrested/privacy"
                             className="text-[11px] text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-wider"
                         >
                             politica de confidențialitate
                         </Link>
                     </div>
+                    <p className="text-[11px] text-[var(--muted)] tracking-wider lowercase">
+                        &copy; {new Date().getFullYear()} akashic dreams. toate drepturile rezervate.
+                    </p>
                 </div>
             </div>
         </footer>

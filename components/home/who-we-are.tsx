@@ -31,8 +31,7 @@ export function WhoWeAre() {
                     >
                         <p>
                             un studio mic din sângeorz-băi, care lucrează cu afaceri din
-                            bistrița-năsăud. idei clare, atenție la detalii și
-                            dorința de a construi lucruri care chiar funcționează.
+                            bistrița-năsăud.
                         </p>
                         <p className="text-[var(--inverse-muted)]">
                             majoritatea firmelor lucrează cu patru furnizori diferiți pentru
