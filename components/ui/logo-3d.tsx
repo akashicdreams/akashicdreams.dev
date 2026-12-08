@@ -17,7 +17,7 @@ const DEPTH = 26;
 const SWING_RADIANS = 0.6;
 const SWING_SPEED = 0.7;
 
-function ExtrudedMark({ src, color, zoom = 1 }: { src: string; color: string; zoom?: number }) {
+function ExtrudedMark({ src, color, zoom = 1, offsetY = 0 }: { src: string; color: string; zoom?: number; offsetY?: number }) {
     const data = useLoader(SVGLoader, src);
     const group = useRef<THREE.Group>(null);
     const elapsed = useRef(0);
@@ -74,7 +74,7 @@ function ExtrudedMark({ src, color, zoom = 1 }: { src: string; color: string; zo
     });
 
     return (
-        <group ref={group} scale={scale} rotation={[0, 0, Math.PI]}>
+        <group ref={group} scale={scale} position={[0, offsetY, 0]} rotation={[0, 0, Math.PI]}>
             <group position={[-offset.x, -offset.y, -DEPTH / 2]}>
                 {geometries.map((geometry, i) => (
                     <mesh key={i} geometry={geometry}>
@@ -95,12 +95,14 @@ export default function Logo3D({
     color = '#ffffff',
     accent = '#AC8CFF',
     zoom = 1,
+    offsetY = 0,
     className,
 }: {
     src: string;
     color?: string;
     accent?: string;
     zoom?: number;
+    offsetY?: number;
     className?: string;
 }) {
     return (
@@ -117,7 +119,7 @@ export default function Logo3D({
                 <pointLight position={[-5, -2, 3]} intensity={38} color={accent} distance={18} />
                 <pointLight position={[3, -4, -4]} intensity={20} color={accent} distance={16} />
                 <Suspense fallback={null}>
-                    <ExtrudedMark src={src} color={color} zoom={zoom} />
+                    <ExtrudedMark src={src} color={color} zoom={zoom} offsetY={offsetY} />
                 </Suspense>
             </Canvas>
         </div>

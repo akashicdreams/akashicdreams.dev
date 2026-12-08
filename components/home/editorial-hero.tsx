@@ -97,8 +97,9 @@ export function EditorialHero() {
                                     fallbackSrc={logoSrc}
                                     color={isLight ? '#121016' : '#f5f3f7'}
                                     accent={isLight ? '#6B2FD6' : '#AC8CFF'}
-                                    zoom={2.1}
-                                    fallbackPosition="center 28%"
+                                    zoom={2.9}
+                                    offsetY={-1.15}
+                                    fallbackTransform="scale(2.9) translateY(19%)"
                                     className="absolute inset-0"
                                 />
                             </div>
