@@ -2,10 +2,10 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { services } from '@/lib/services';
+import { Logo3DGate } from '@/components/ui/logo-3d-gate';
 
 const fadeUp = {
     initial: { opacity: 0, y: 24 },
@@ -20,7 +20,8 @@ export function EditorialHero() {
         setMounted(true);
     }, []);
 
-    const logoSrc = mounted && theme === 'light'
+    const isLight = mounted && theme === 'light';
+    const logoSrc = isLight
         ? '/brand/logo-mark-light.svg'
         : '/brand/logo-mark-dark.svg';
 
@@ -68,15 +69,13 @@ export function EditorialHero() {
                     >
                         afacerea ta lumii
                         {mounted && (
-                            <span className="inline-block relative w-[0.8em] h-[0.8em] ml-4 align-baseline translate-y-[0.12em]">
-                                <Image
-                                    src={logoSrc}
-                                    alt=""
-                                    fill
-                                    className="object-contain"
-                                    priority
-                                />
-                            </span>
+                            <Logo3DGate
+                                src={logoSrc}
+                                fallbackSrc={logoSrc}
+                                color={isLight ? '#121016' : '#f5f3f7'}
+                                accent={isLight ? '#6B2FD6' : '#AC8CFF'}
+                                className="inline-block relative w-[1.15em] h-[1.15em] ml-4 align-baseline translate-y-[0.2em]"
+                            />
                         )}
                     </motion.span>
                 </h1>
