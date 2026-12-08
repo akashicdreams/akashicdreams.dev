@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ContactForm } from '@/components/contact/contact-form';
-import { LogoAssemble } from '@/components/ui/logo-assemble';
+import { LogoAssembleVideo } from '@/components/ui/logo-assemble-video';
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/social-icons';
 
 const socialLinks = [
@@ -42,9 +42,11 @@ export function ContactCTA() {
                             ai o idee? hai să îi dăm formă.
                         </h2>
                     </div>
-                    <LogoAssemble
-                        src="/brand/logo-mark-dark.svg"
-                        className="w-40 h-40 md:w-56 md:h-56 shrink-0 md:ml-auto"
+                    <LogoAssembleVideo
+                        videoSrc="/brand/assemble.mp4"
+                        logoSrc="/brand/logo-mark-dark.svg"
+                        alt="akashic dreams"
+                        className="w-40 h-40 md:w-52 md:h-52 shrink-0 md:ml-auto rounded-3xl"
                     />
                 </motion.div>
 
