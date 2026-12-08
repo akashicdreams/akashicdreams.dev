@@ -26,11 +26,45 @@ export function EditorialHero() {
         : '/brand/logo-mark-dark.svg';
 
     return (
-        <section className="relative flex flex-col justify-center min-h-[calc(100vh-88px)] py-20 md:py-24">
-            <div className="container">
-                <div className="flex flex-col lg:flex-row lg:items-center gap-14 lg:gap-20">
-                    {/* Left: the claim */}
-                    <div className="flex-1 min-w-0">
+        <section className="relative overflow-hidden flex flex-col justify-center min-h-[calc(100vh-88px)] py-20 md:py-24">
+            {/* The mark sits in the section, not beside it: oversized, bleeding
+                off the right edge and behind the words, so the two read as one
+                composition rather than two columns. */}
+            {mounted && (
+                /* Outer element owns the responsive opacity. The inner one owns
+                   the entrance animation, because framer writes opacity inline
+                   and would otherwise overwrite the class. Nested opacities
+                   multiply, which is what we want. */
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute z-0
+                               -top-24 -right-32 w-[22rem] h-[22rem] opacity-[0.10]
+                               md:-top-16 md:-right-28 md:w-[34rem] md:h-[34rem] md:opacity-[0.16]
+                               lg:top-1/2 lg:-translate-y-1/2 lg:-right-24 lg:w-[46rem] lg:h-[46rem] lg:opacity-100"
+                >
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.94 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1.1, delay: 0.25 }}
+                        className="absolute inset-0"
+                    >
+                        <Logo3DGate
+                            src={logoSrc}
+                            fallbackSrc={logoSrc}
+                            color={isLight ? '#121016' : '#f5f3f7'}
+                            accent={isLight ? '#6B2FD6' : '#AC8CFF'}
+                            zoom={3.3}
+                            offsetY={-1.8}
+                            fallbackTransform="scale(3.3) translateY(27%)"
+                            className="absolute inset-0"
+                        />
+                    </motion.div>
+                </div>
+            )}
+
+            <div className="container relative z-10">
+                <div className="flex flex-col">
+                    <div className="min-w-0 max-w-3xl">
                         <motion.p
                             {...fadeUp}
                             transition={{ duration: 0.6, delay: 0.1 }}
@@ -43,10 +77,10 @@ export function EditorialHero() {
                         {/* Short, heavy, poster-like */}
                         <h1 className="font-display font-bold lowercase tracking-[-0.045em] leading-[0.88] text-[clamp(3.25rem,13vw,8rem)]">
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="block">
-                                hai să facem
+                                hai să
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.32 }} className="block">
-                                ceva <span className="text-[var(--accent)]">bun</span>
+                                <span className="text-[var(--accent)]">visăm</span>
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.44 }} className="block">
                                 împreună
@@ -58,7 +92,7 @@ export function EditorialHero() {
                             transition={{ duration: 0.7, delay: 0.6 }}
                             className="text-lg md:text-2xl text-[var(--muted)] lowercase max-w-xl mt-10 leading-snug"
                         >
-                            nu vorbești cu o agenție, vorbești cu mine
+                            nu vorbești cu o agenție, vorbești cu akashic dreams
                         </motion.p>
 
                         <motion.div
@@ -81,30 +115,6 @@ export function EditorialHero() {
                         </motion.div>
                     </div>
 
-                    {/* Right: the mark, large enough to be a graphic rather than a bullet */}
-                    {mounted && (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.9, delay: 0.3 }}
-                            className="shrink-0 self-center lg:self-auto w-full lg:w-auto"
-                        >
-                            {/* deliberately oversized and cropped: only the sun and
-                                the top of the shoulders should be in frame */}
-                            <div className="relative overflow-hidden h-56 md:h-80 lg:h-[34rem] w-full lg:w-[34rem] -mb-10 lg:mb-0">
-                                <Logo3DGate
-                                    src={logoSrc}
-                                    fallbackSrc={logoSrc}
-                                    color={isLight ? '#121016' : '#f5f3f7'}
-                                    accent={isLight ? '#6B2FD6' : '#AC8CFF'}
-                                    zoom={2.9}
-                                    offsetY={-1.15}
-                                    fallbackTransform="scale(2.9) translateY(19%)"
-                                    className="absolute inset-0"
-                                />
-                            </div>
-                        </motion.div>
-                    )}
                 </div>
 
                 {/* Service chips */}

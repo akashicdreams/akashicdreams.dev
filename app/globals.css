@@ -70,6 +70,21 @@ body {
   width: 100%;
 }
 
+/* Hide the page scrollbar itself. Scrolling still works everywhere;
+   this only removes the visible track, which showed up as a bright
+   bar over the dark design on some mobile browsers. */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);

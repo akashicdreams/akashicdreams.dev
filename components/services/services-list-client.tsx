@@ -107,7 +107,7 @@ export function ServicesListClient({ services }: ServicesListClientProps) {
                         ce putem crea împreună
                     </p>
                     <h1 className="display-lg lowercase mb-6">
-                        ce facem.
+                        ce facem
                     </h1>
                     <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
                         o singură echipă pentru tot ce arată afacerea ta lumii.

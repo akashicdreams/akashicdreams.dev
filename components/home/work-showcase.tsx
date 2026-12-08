@@ -28,6 +28,7 @@ function ClientPanel({
     client: ClientWithPortfolio;
     index: number;
 }) {
+    const num = String(index + 1).padStart(2, '0');
     const panel = PANELS[index % PANELS.length];
     const flip = index % 2 === 1;
 
@@ -40,15 +41,13 @@ function ClientPanel({
             className="relative overflow-hidden rounded-[2rem] md:rounded-[2.75rem]"
             style={{ background: panel.bg, color: panel.fg }}
         >
-
-            {client.icon && (
-                <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-8 -right-8 md:-top-12 md:-right-10 w-44 h-44 md:w-72 md:h-72 opacity-[0.07]"
-                >
-                    <Image src={client.icon} alt="" fill className="object-contain" sizes="288px" />
-                </span>
-            )}
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 -right-3 md:-top-16 md:right-2 font-display font-bold leading-none select-none"
+                style={{ fontSize: 'clamp(9rem, 22vw, 20rem)', color: panel.fg, opacity: 0.08 }}
+            >
+                {num}
+            </span>
 
             <div
                 className={`relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center p-7 md:p-12 lg:p-16 ${
@@ -153,7 +152,7 @@ export function WorkShowcase({ clients }: WorkShowcaseProps) {
                     className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20"
                 >
                     <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.75rem,9vw,6rem)] max-w-3xl">
-                        cu cine lucrăm.
+                        cu cine lucrăm
                     </h2>
                     <Link
                         href="/portfolio"

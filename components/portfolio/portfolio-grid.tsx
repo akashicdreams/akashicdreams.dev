@@ -20,7 +20,7 @@ export function PortfolioGrid({ clients }: { clients: ClientWithPortfolio[] }) {
                         portofoliu
                     </p>
                     <h1 className="display-lg lowercase mb-6">
-                        proiectele noastre.
+                        proiectele noastre
                     </h1>
                     <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
                         pentru fiecare client, tot ce am construit împreună.

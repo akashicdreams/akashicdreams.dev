@@ -37,7 +37,7 @@ export function ContactCTA() {
                         contact
                     </p>
                     <h2 className="display-lg lowercase">
-                        ai o idee? hai să îi dăm formă.
+                        ai o idee? hai să îi dăm formă
                     </h2>
                 </motion.div>
 
