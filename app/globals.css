@@ -118,14 +118,18 @@ h6 {
   line-height: 1.2;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity var(--transition-default);
-}
+/* Must stay layered: unlayered element rules beat Tailwind's utilities,
+   which silently killed text colours set with text-[...] on links. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity var(--transition-default);
+  }
 
-a:hover {
-  opacity: 0.7;
+  a:hover {
+    opacity: 0.7;
+  }
 }
 
 /* Reduced motion support */
