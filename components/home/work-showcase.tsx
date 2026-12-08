@@ -24,15 +24,12 @@ const PANELS = [
 function ClientPanel({
     client,
     index,
-    total,
 }: {
     client: ClientWithPortfolio;
     index: number;
-    total: number;
 }) {
     const panel = PANELS[index % PANELS.length];
     const flip = index % 2 === 1;
-    const num = String(index + 1).padStart(2, '0');
 
     return (
         <motion.article
@@ -43,18 +40,15 @@ function ClientPanel({
             className="relative overflow-hidden rounded-[2rem] md:rounded-[2.75rem]"
             style={{ background: panel.bg, color: panel.fg }}
         >
-            {/* oversized index, used as a graphic rather than a label */}
-            <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 -right-4 md:-top-16 md:right-2 font-display font-bold leading-none select-none"
-                style={{
-                    fontSize: 'clamp(9rem, 22vw, 20rem)',
-                    color: panel.fg,
-                    opacity: 0.07,
-                }}
-            >
-                {num}
-            </span>
+
+            {client.icon && (
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-8 -right-8 md:-top-12 md:-right-10 w-44 h-44 md:w-72 md:h-72 opacity-[0.07]"
+                >
+                    <Image src={client.icon} alt="" fill className="object-contain" sizes="288px" />
+                </span>
+            )}
 
             <div
                 className={`relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center p-7 md:p-12 lg:p-16 ${
@@ -87,14 +81,8 @@ function ClientPanel({
 
                 {/* the claim */}
                 <div className="min-w-0">
-                    <span
-                        className="font-mono text-xs tracking-[0.3em] uppercase"
-                        style={{ color: panel.soft }}
-                    >
-                        {num} / {String(total).padStart(2, '0')}
-                    </span>
 
-                    <h3 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mt-3 mb-7">
+                    <h3 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mb-7">
                         {client.name}
                     </h3>
 
@@ -177,7 +165,7 @@ export function WorkShowcase({ clients }: WorkShowcaseProps) {
 
                 <div className="flex flex-col gap-5 md:gap-7">
                     {clients.map((client, i) => (
-                        <ClientPanel key={client.slug} client={client} index={i} total={clients.length} />
+                        <ClientPanel key={client.slug} client={client} index={i} />
                     ))}
                 </div>
             </div>

@@ -43,13 +43,13 @@ export function EditorialHero() {
                         {/* Short, heavy, poster-like */}
                         <h1 className="font-display font-bold lowercase tracking-[-0.045em] leading-[0.88] text-[clamp(3.25rem,13vw,8rem)]">
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.2 }} className="block">
-                                site-ul tău,
+                                hai să facem
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.32 }} className="block">
-                                dar <span className="text-[var(--accent)]">făcut</span>
+                                ceva <span className="text-[var(--accent)]">bun</span>
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.44 }} className="block">
-                                ca lumea.
+                                împreună
                             </motion.span>
                         </h1>
 
@@ -58,7 +58,7 @@ export function EditorialHero() {
                             transition={{ duration: 0.7, delay: 0.6 }}
                             className="text-lg md:text-2xl text-[var(--muted)] lowercase max-w-xl mt-10 leading-snug"
                         >
-                            vorbești direct cu omul care îl construiește.
+                            nu vorbești cu o agenție, vorbești cu mine
                         </motion.p>
 
                         <motion.div
@@ -87,15 +87,21 @@ export function EditorialHero() {
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.9, delay: 0.3 }}
-                            className="shrink-0 self-center"
+                            className="shrink-0 self-center lg:self-auto w-full lg:w-auto"
                         >
-                            <Logo3DGate
-                                src={logoSrc}
-                                fallbackSrc={logoSrc}
-                                color={isLight ? '#121016' : '#f5f3f7'}
-                                accent={isLight ? '#6B2FD6' : '#AC8CFF'}
-                                className="relative w-52 h-52 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem]"
-                            />
+                            {/* deliberately oversized and cropped: only the sun and
+                                the top of the shoulders should be in frame */}
+                            <div className="relative overflow-hidden h-56 md:h-80 lg:h-[34rem] w-full lg:w-[34rem] -mb-10 lg:mb-0">
+                                <Logo3DGate
+                                    src={logoSrc}
+                                    fallbackSrc={logoSrc}
+                                    color={isLight ? '#121016' : '#f5f3f7'}
+                                    accent={isLight ? '#6B2FD6' : '#AC8CFF'}
+                                    zoom={2.1}
+                                    fallbackPosition="center 28%"
+                                    className="absolute inset-0"
+                                />
+                            </div>
                         </motion.div>
                     )}
                 </div>

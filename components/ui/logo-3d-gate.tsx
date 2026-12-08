@@ -17,6 +17,10 @@ interface Logo3DGateProps {
     fallbackSrc: string;
     color?: string;
     accent?: string;
+    /** >1 scales the mark past its box so it crops at the edges */
+    zoom?: number;
+    /** object-position for the flat fallback, to match the 3d crop */
+    fallbackPosition?: string;
     className?: string;
 }
 
@@ -25,6 +29,8 @@ export function Logo3DGate({
     fallbackSrc,
     color,
     accent,
+    zoom = 1,
+    fallbackPosition = 'center',
     className,
 }: Logo3DGateProps) {
     const [enabled, setEnabled] = useState(false);
@@ -46,10 +52,17 @@ export function Logo3DGate({
     if (!enabled) {
         return (
             <div className={className}>
-                <Image src={fallbackSrc} alt="" fill className="object-contain" priority />
+                <Image
+                    src={fallbackSrc}
+                    alt=""
+                    fill
+                    priority
+                    className="object-contain"
+                    style={{ objectPosition: fallbackPosition, transform: `scale(${zoom})` }}
+                />
             </div>
         );
     }
 
-    return <Logo3D src={src} color={color} accent={accent} className={className} />;
+    return <Logo3D src={src} color={color} accent={accent} zoom={zoom} className={className} />;
 }
