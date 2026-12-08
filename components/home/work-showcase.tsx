@@ -10,118 +10,142 @@ interface WorkShowcaseProps {
 }
 
 /**
- * Client logos arrive in wildly different shapes: some square, some portrait,
- * some with a baked-in white or black background. A fixed white tile with the
- * logo contained inside normalises all of them into one consistent object.
+ * Each client gets its own full-bleed colour panel. The palette is fixed
+ * rather than theme-driven: these read as printed posters, so a violet
+ * panel stays violet whichever theme the visitor is in.
  */
-function LogoTile({ client }: { client: ClientWithPortfolio }) {
-    const initials = client.name
-        .split(' ')
-        .filter(Boolean)
-        .map((w) => w[0])
-        .slice(0, 2)
-        .join('');
+const PANELS = [
+    { bg: '#AC8CFF', fg: '#0B0A0D', soft: 'rgba(11,10,13,0.58)', line: 'rgba(11,10,13,0.22)' },
+    { bg: '#14121A', fg: '#F5F3F7', soft: 'rgba(245,243,247,0.62)', line: 'rgba(245,243,247,0.20)' },
+    { bg: '#F2F0F5', fg: '#0B0A0D', soft: 'rgba(11,10,13,0.58)', line: 'rgba(11,10,13,0.18)' },
+    { bg: '#2E1F57', fg: '#F5F3F7', soft: 'rgba(245,243,247,0.62)', line: 'rgba(245,243,247,0.20)' },
+] as const;
 
-    return (
-        <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white shrink-0 overflow-hidden flex items-center justify-center shadow-sm">
-            {client.icon ? (
-                <div className="relative w-full h-full p-2.5 md:p-3">
-                    <Image
-                        src={client.icon}
-                        alt={client.name}
-                        fill
-                        className="object-contain"
-                        sizes="80px"
-                    />
-                </div>
-            ) : (
-                <span className="font-display text-xl md:text-2xl font-bold lowercase text-[oklch(35%_0_0)]">
-                    {initials}
-                </span>
-            )}
-        </div>
-    );
-}
+function ClientPanel({
+    client,
+    index,
+    total,
+}: {
+    client: ClientWithPortfolio;
+    index: number;
+    total: number;
+}) {
+    const panel = PANELS[index % PANELS.length];
+    const flip = index % 2 === 1;
+    const num = String(index + 1).padStart(2, '0');
 
-function SocialLinks({ social }: { social: NonNullable<ClientWithPortfolio['social']> }) {
-    const entries = [
-        ['facebook', social.facebook],
-        ['instagram', social.instagram],
-        ['tiktok', social.tiktok],
-    ].filter(([, href]) => !!href) as [string, string][];
-
-    if (entries.length === 0) return null;
-
-    return (
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {entries.map(([label, href]) => (
-                <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="arrow-link text-sm lowercase"
-                >
-                    {label}
-                </a>
-            ))}
-        </div>
-    );
-}
-
-function ClientCard({ client, index }: { client: ClientWithPortfolio; index: number }) {
     return (
         <motion.article
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.5, delay: Math.min(index, 3) * 0.08 }}
-            className="group flex flex-col gap-6 rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-deep)] p-6 md:p-8 transition-colors duration-500 hover:border-[var(--accent)]"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6 }}
+            className="relative overflow-hidden rounded-[2rem] md:rounded-[2.75rem]"
+            style={{ background: panel.bg, color: panel.fg }}
         >
-            {/* Optional showcase image, shown only once artwork exists */}
-            {client.showcase && (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[var(--surface)]">
-                    <Image
-                        src={client.showcase}
-                        alt={`lucrări pentru ${client.name}`}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                    />
+            {/* oversized index, used as a graphic rather than a label */}
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 -right-4 md:-top-16 md:right-2 font-display font-bold leading-none select-none"
+                style={{
+                    fontSize: 'clamp(9rem, 22vw, 20rem)',
+                    color: panel.fg,
+                    opacity: 0.07,
+                }}
+            >
+                {num}
+            </span>
+
+            <div
+                className={`relative grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center p-7 md:p-12 lg:p-16 ${
+                    flip ? 'lg:[&>*:first-child]:order-2' : ''
+                }`}
+            >
+                {/* the work */}
+                <div className="relative aspect-[4/3] rounded-[1.25rem] md:rounded-[1.75rem] overflow-hidden">
+                    {client.showcase ? (
+                        <Image
+                            src={client.showcase}
+                            alt={`lucrări pentru ${client.name}`}
+                            fill
+                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 45vw"
+                        />
+                    ) : (
+                        client.icon && (
+                            <div
+                                className="absolute inset-0 flex items-center justify-center p-12"
+                                style={{ background: '#ffffff' }}
+                            >
+                                <div className="relative w-full h-full">
+                                    <Image src={client.icon} alt={client.name} fill className="object-contain" sizes="40vw" />
+                                </div>
+                            </div>
+                        )
+                    )}
                 </div>
-            )}
 
-            <div className="flex items-center gap-5">
-                <LogoTile client={client} />
-                <h3 className="font-display text-2xl md:text-3xl font-bold lowercase tracking-tight leading-tight min-w-0">
-                    {client.name}
-                </h3>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-                {client.services.map((s) => (
+                {/* the claim */}
+                <div className="min-w-0">
                     <span
-                        key={s.serviceSlug}
-                        className="chip !border-[var(--surface-border)] !text-xs !py-1.5 !px-3.5 lowercase pointer-events-none"
+                        className="font-mono text-xs tracking-[0.3em] uppercase"
+                        style={{ color: panel.soft }}
                     >
-                        {s.serviceTitle}
+                        {num} / {String(total).padStart(2, '0')}
                     </span>
-                ))}
-            </div>
 
-            <div className="mt-auto pt-1">
-                {client.website ? (
-                    <a
-                        href={client.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="arrow-link text-base lowercase"
-                    >
-                        vezi site-ul
-                    </a>
-                ) : (
-                    client.social && <SocialLinks social={client.social} />
-                )}
+                    <h3 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mt-3 mb-7">
+                        {client.name}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-2 mb-9">
+                        {client.services.map((s) => (
+                            <span
+                                key={s.serviceSlug}
+                                className="px-3.5 py-1.5 rounded-full text-xs lowercase tracking-wide"
+                                style={{ border: `1px solid ${panel.line}`, color: panel.soft }}
+                            >
+                                {s.serviceTitle}
+                            </span>
+                        ))}
+                    </div>
+
+                    {client.website ? (
+                        <a
+                            href={client.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center font-display text-base lowercase tracking-wide px-7 py-3.5 rounded-full transition-transform duration-300 hover:scale-[1.04]"
+                            style={{ background: panel.fg, color: panel.bg }}
+                        >
+                            vezi site-ul
+                        </a>
+                    ) : (
+                        client.social && (
+                            <div className="flex flex-wrap items-center gap-3">
+                                {(
+                                    [
+                                        ['facebook', client.social.facebook],
+                                        ['instagram', client.social.instagram],
+                                        ['tiktok', client.social.tiktok],
+                                        ['linkedin', client.social.linkedin],
+                                    ].filter(([, href]) => !!href) as [string, string][]
+                                ).map(([label, href]) => (
+                                    <a
+                                        key={label}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-display text-sm lowercase tracking-wide px-5 py-2.5 rounded-full transition-transform duration-300 hover:scale-[1.05]"
+                                        style={{ border: `1px solid ${panel.line}`, color: panel.fg }}
+                                    >
+                                        {label}
+                                    </a>
+                                ))}
+                            </div>
+                        )
+                    )}
+                </div>
             </div>
         </motion.article>
     );
@@ -131,29 +155,29 @@ export function WorkShowcase({ clients }: WorkShowcaseProps) {
     if (clients.length === 0) return null;
 
     return (
-        <section className="bg-[var(--surface)] text-[var(--fg)] rounded-t-[2rem] md:rounded-t-[3rem] relative z-10">
+        <section className="bg-[var(--bg)] relative z-10">
             <div className="container section-pad">
                 <motion.div
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
-                    className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16 md:mb-24"
+                    className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20"
                 >
-                    <div className="max-w-3xl">
-                        <h2 className="display-lg lowercase mb-5">clienții noștri.</h2>
-                        <p className="text-lg md:text-xl text-[var(--surface-muted)] lowercase leading-relaxed">
-                            afaceri pentru care facem tot: site, brand și social media.
-                        </p>
-                    </div>
-                    <Link href="/portfolio" className="arrow-link text-lg lowercase shrink-0">
-                        portofoliu
+                    <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.75rem,9vw,6rem)] max-w-3xl">
+                        cu cine lucrăm.
+                    </h2>
+                    <Link
+                        href="/portfolio"
+                        className="font-display text-base lowercase tracking-wide px-7 py-3.5 rounded-full border border-[var(--border)] hover:border-[var(--fg)] transition-colors duration-300 shrink-0"
+                    >
+                        tot portofoliul
                     </Link>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+                <div className="flex flex-col gap-5 md:gap-7">
                     {clients.map((client, i) => (
-                        <ClientCard key={client.slug} client={client} index={i} />
+                        <ClientPanel key={client.slug} client={client} index={i} total={clients.length} />
                     ))}
                 </div>
             </div>
