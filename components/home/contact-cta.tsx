@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ContactForm } from '@/components/contact/contact-form';
+import { LogoAssemble } from '@/components/ui/logo-assemble';
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/social-icons';
 
 const socialLinks = [
@@ -31,14 +32,20 @@ export function ContactCTA() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
-                    className="max-w-3xl mb-20 md:mb-28"
+                    className="flex flex-col md:flex-row md:items-center gap-10 md:gap-16 mb-20 md:mb-28"
                 >
-                    <p className="text-xs tracking-[0.35em] text-[var(--muted)] lowercase font-semibold mb-6">
-                        contact
-                    </p>
-                    <h2 className="display-lg lowercase">
-                        ai o idee? hai să îi dăm formă.
-                    </h2>
+                    <div className="max-w-3xl">
+                        <p className="text-xs tracking-[0.35em] text-[var(--muted)] lowercase font-semibold mb-6">
+                            contact
+                        </p>
+                        <h2 className="display-lg lowercase">
+                            ai o idee? hai să îi dăm formă.
+                        </h2>
+                    </div>
+                    <LogoAssemble
+                        src="/brand/logo-mark-dark.svg"
+                        className="w-40 h-40 md:w-56 md:h-56 shrink-0 md:ml-auto"
+                    />
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-28">
