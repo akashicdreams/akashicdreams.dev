@@ -37,7 +37,7 @@ export function ServicesPillars() {
                         </h2>
                     </div>
                     <Link href="/services" className="arrow-link text-lg lowercase shrink-0">
-                        toate serviciile <span className="arrow">→</span>
+                        toate serviciile
                     </Link>
                 </motion.div>
 

@@ -96,7 +96,7 @@ export function MobileAppShowcase({ items }: MobileAppShowcaseProps) {
                   className="text-xs tracking-wider hover:text-[var(--fg)] text-[var(--muted)] transition-colors lowercase font-semibold"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  github →
+                  github
                 </a>
               )}
               {project.website && (
@@ -107,7 +107,7 @@ export function MobileAppShowcase({ items }: MobileAppShowcaseProps) {
                   className="text-xs tracking-wider hover:text-[var(--fg)] text-[var(--muted)] transition-colors lowercase font-semibold"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  website →
+                  website
                 </a>
               )}
             </div>

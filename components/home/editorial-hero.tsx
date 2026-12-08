@@ -101,7 +101,7 @@ export function EditorialHero() {
                         className="group relative font-display px-9 py-4 border border-[var(--fg)] rounded-full text-lg lowercase tracking-wide overflow-hidden transition-colors duration-400"
                     >
                         <span className="relative z-10 group-hover:text-[var(--bg)] transition-colors duration-400">
-                            hai să vorbim <span className="inline-block group-hover:translate-x-1 transition-transform duration-300">→</span>
+                            contact
                         </span>
                         <span className="absolute inset-0 bg-[var(--fg)] scale-y-0 group-hover:scale-y-100 transition-transform duration-400 origin-bottom" />
                     </Link>

@@ -101,7 +101,7 @@ export function PillarToggle({ portfolioByService, services }: PillarToggleProps
                     <div className="text-center py-12 text-[var(--muted)]">
                         <p className="text-xl lowercase mb-4">în curând.</p>
                         <Link href="/services" className="text-sm underline hover:text-[var(--fg)] transition-colors lowercase">
-                            explore our services →
+                            explore our services
                         </Link>
                     </div>
                 </div>

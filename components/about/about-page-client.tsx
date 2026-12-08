@@ -334,7 +334,7 @@ export function AboutPageClient() {
                             className="group relative inline-block px-16 py-6 text-lg lowercase tracking-wider font-bold rounded-sm overflow-hidden transition-all duration-500 border-2 border-[var(--fg)]"
                         >
                             <span className="relative z-10 group-hover:text-[var(--bg)] transition-colors duration-500">
-                                hai să vorbim
+                                contact
                             </span>
                             <div className="absolute inset-0 bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
                         </Link>

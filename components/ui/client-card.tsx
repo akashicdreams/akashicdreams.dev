@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import type { ClientWithPortfolio } from '@/lib/portfolio';
-import { LogoAssembleVideo } from '@/components/ui/logo-assemble-video';
 
 /**
  * One card per client: the work we did for them, the services it covers,
@@ -84,20 +83,10 @@ export function ClientCard({
             </div>
 
             {/* Name + links */}
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                <div className="flex items-center gap-4 min-w-0">
-                    {client.icon && (
-                        <LogoAssembleVideo
-                            videoSrc={`/clients/${client.slug}/assemble.mp4`}
-                            logoSrc={client.icon}
-                            alt={client.name}
-                            className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-2xl bg-white"
-                        />
-                    )}
-                    <h3 className="font-display text-2xl md:text-3xl font-bold lowercase tracking-tight min-w-0">
-                        {client.name}
-                    </h3>
-                </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <h3 className="font-display text-2xl md:text-3xl font-bold lowercase tracking-tight">
+                    {client.name}
+                </h3>
                 {client.website ? (
                     <a
                         href={client.website}
@@ -105,7 +94,7 @@ export function ClientCard({
                         rel="noopener noreferrer"
                         className="arrow-link text-sm lowercase shrink-0"
                     >
-                        vezi site-ul <span className="arrow">&rarr;</span>
+                        vezi site-ul
                     </a>
                 ) : (
                     socials.length > 0 && (

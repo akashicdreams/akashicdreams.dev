@@ -117,7 +117,7 @@ function ClientCard({ client, index }: { client: ClientWithPortfolio; index: num
                         rel="noopener noreferrer"
                         className="arrow-link text-base lowercase"
                     >
-                        vezi site-ul <span className="arrow">&rarr;</span>
+                        vezi site-ul
                     </a>
                 ) : (
                     client.social && <SocialLinks social={client.social} />
@@ -147,7 +147,7 @@ export function WorkShowcase({ clients }: WorkShowcaseProps) {
                         </p>
                     </div>
                     <Link href="/portfolio" className="arrow-link text-lg lowercase shrink-0">
-                        portofoliu <span className="arrow">&rarr;</span>
+                        portofoliu
                     </Link>
                 </motion.div>
 

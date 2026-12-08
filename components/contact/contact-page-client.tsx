@@ -76,7 +76,7 @@ export function ContactPageClient() {
                             transition={{ duration: 0.6, delay: 0.2 }}
                             className="text-xs tracking-[0.4em] text-[var(--muted)] mb-8 lowercase font-semibold"
                         >
-                            hai să vorbim
+                            contact
                         </motion.span>
 
                         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold lowercase tracking-tighter mb-8">
@@ -86,7 +86,7 @@ export function ContactPageClient() {
                                 transition={{ duration: 0.8, delay: 0.3 }}
                                 className="block"
                             >
-                                hai să vorbim
+                                contact
                             </motion.span>
                             <motion.span
                                 initial={{ opacity: 0, y: 30 }}

@@ -77,7 +77,6 @@ function ServiceRow({ service, index }: { service: Service; index: number }) {
                         </div>
 
                         <span className="text-[var(--muted)] group-hover:text-[var(--fg)] group-hover:translate-x-1 transition-all duration-300 shrink-0">
-                            →
                         </span>
                     </div>
 

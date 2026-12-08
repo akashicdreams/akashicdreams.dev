@@ -20,7 +20,6 @@ function ServiceBadge({ serviceSlug, serviceTitle }: { serviceSlug: string; serv
       className="inline-flex items-center gap-2 px-4 py-2 border border-[var(--border)] rounded-sm text-xs lowercase tracking-wider font-medium text-[var(--muted)] hover:border-[var(--fg)] hover:text-[var(--fg)] transition-all duration-300"
     >
       {serviceTitle}
-      <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
     </Link>
   );
 }

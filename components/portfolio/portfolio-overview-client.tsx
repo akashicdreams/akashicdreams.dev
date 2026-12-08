@@ -387,7 +387,7 @@ export function PortfolioOverviewClient({ portfolioByService, services }: Portfo
                       href={`/services/${service.slug}`}
                       className="text-xs text-[var(--muted)] hover:text-[var(--fg)] transition-colors lowercase tracking-wider font-semibold"
                     >
-                      vezi toate &amp; detalii →
+                      vezi toate &amp; detalii
                     </Link>
                   </motion.div>
 

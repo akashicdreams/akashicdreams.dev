@@ -41,7 +41,7 @@ export function WhoWeAre() {
 
                         <div className="pt-6">
                             <Link href="/about" className="arrow-link text-lg lowercase">
-                                află mai multe <span className="arrow">→</span>
+                                află mai multe
                             </Link>
                         </div>
                     </motion.div>

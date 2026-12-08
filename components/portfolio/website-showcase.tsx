@@ -86,7 +86,7 @@ export function WebsiteShowcase({ items }: WebsiteShowcaseProps) {
                   className="text-xs tracking-wider hover:text-[var(--fg)] text-[var(--muted)] transition-colors lowercase font-semibold"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  visit website →
+                  visit website
                 </a>
               </div>
             )}
