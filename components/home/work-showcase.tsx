@@ -151,7 +151,7 @@ export function WorkShowcase({ clients }: WorkShowcaseProps) {
                     transition={{ duration: 0.7 }}
                     className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 md:mb-20"
                 >
-                    <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.75rem,9vw,6rem)] max-w-3xl">
+                    <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]">
                         cu cine lucrăm
                     </h2>
                     <Link

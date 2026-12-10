@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import { services } from '@/lib/services';
 import { Logo3DGate } from '@/components/ui/logo-3d-gate';
 
 const fadeUp = {
@@ -40,7 +39,7 @@ export function EditorialHero() {
                     className="pointer-events-none absolute z-0
                                -top-24 -right-32 w-[22rem] h-[22rem] opacity-[0.10]
                                md:-top-16 md:-right-28 md:w-[34rem] md:h-[34rem] md:opacity-[0.16]
-                               lg:top-1/2 lg:-translate-y-1/2 lg:-right-24 lg:w-[46rem] lg:h-[46rem] lg:opacity-100"
+                               lg:top-1/2 lg:-translate-y-1/2 lg:-right-16 lg:w-[40rem] lg:h-[40rem] lg:opacity-100"
                 >
                     <motion.div
                         initial={{ opacity: 0, scale: 0.94 }}
@@ -53,9 +52,9 @@ export function EditorialHero() {
                             fallbackSrc={logoSrc}
                             color={isLight ? '#121016' : '#f5f3f7'}
                             accent={isLight ? '#6B2FD6' : '#AC8CFF'}
-                            zoom={3.3}
-                            offsetY={-1.8}
-                            fallbackTransform="scale(3.3) translateY(27%)"
+                            zoom={2.75}
+                            offsetY={-1.45}
+                            fallbackTransform="scale(2.75) translateY(24%)"
                             className="absolute inset-0"
                         />
                     </motion.div>
@@ -117,25 +116,15 @@ export function EditorialHero() {
 
                 </div>
 
-                {/* Service chips */}
-                <motion.div
+                {/* One quiet line instead of six buttons that all said the same thing */}
+                <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8, delay: 0.95 }}
-                    className="mt-20 md:mt-28"
+                    className="mt-16 md:mt-24 text-sm md:text-base text-[var(--muted)] lowercase tracking-wide max-w-xl"
                 >
-                    <div className="flex flex-wrap gap-3">
-                        {services.map((service) => (
-                            <Link
-                                key={service.slug}
-                                href={`/services/${service.slug}`}
-                                className="chip lowercase"
-                            >
-                                {service.title}
-                            </Link>
-                        ))}
-                    </div>
-                </motion.div>
+                    site-uri, aplicații, identitate vizuală, foto, video și social media
+                </motion.p>
             </div>
         </section>
     );

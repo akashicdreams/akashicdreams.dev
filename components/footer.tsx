@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/social-icons';
+import { InstagramIcon, FacebookIcon, LinkedInIcon, TikTokIcon } from '@/components/ui/social-icons';
 
 const navLinks = [
     { label: 'servicii', href: '/services' },
@@ -15,6 +15,7 @@ const socialLinks = [
     { label: 'linkedin', href: 'https://www.linkedin.com/company/akashic-dreams/', icon: LinkedInIcon },
     { label: 'instagram', href: 'https://www.instagram.com/akashicdreams.dev/', icon: InstagramIcon },
     { label: 'facebook', href: 'https://www.facebook.com/profile.php?id=61586506872768', icon: FacebookIcon },
+    { label: 'tiktok', href: 'https://www.tiktok.com/@akashic.dreams', icon: TikTokIcon },
 ];
 
 export function Footer() {

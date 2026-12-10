@@ -5,7 +5,7 @@ import { ContactForm } from '@/components/contact/contact-form';
 import { MatrixRain } from '@/components/ui/matrix-rain';
 import { FloatingParticles } from '@/components/ui/floating-particles';
 import { AsciiArtFigure } from '@/components/ui/ascii-figure';
-import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/social-icons';
+import { InstagramIcon, FacebookIcon, LinkedInIcon, TikTokIcon } from '@/components/ui/social-icons';
 
 const socialLinks = [
     {
@@ -22,6 +22,11 @@ const socialLinks = [
         label: 'facebook',
         href: 'https://www.facebook.com/profile.php?id=61586506872768',
         icon: FacebookIcon,
+    },
+    {
+        label: 'tiktok',
+        href: 'https://www.tiktok.com/@akashic.dreams',
+        icon: TikTokIcon,
     },
 ];
 

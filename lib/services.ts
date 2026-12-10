@@ -16,8 +16,8 @@ export const services: Service[] = [
     number: "01",
     title: "creare site-uri",
     description: "rapide, adaptate pe telefon, făcute să aducă clienți",
-    startingPrice: 200,
-    currency: "EUR",
+    startingPrice: 400,
+    currency: "lei",
     image: "/images/services/web.jpg",
     features: [
       "design adaptat pentru telefon, tabletă și desktop",
@@ -37,8 +37,8 @@ export const services: Service[] = [
     number: "02",
     title: "aplicații mobile",
     description: "o singură aplicație, pe android și ios",
-    startingPrice: 800,
-    currency: "EUR",
+    startingPrice: 2000,
+    currency: "lei",
     image: "/images/services/mobile.jpg",
     features: [
       "o aplicație pentru ios și android",
@@ -58,8 +58,8 @@ export const services: Service[] = [
     number: "03",
     title: "administrare social media",
     description: "conținut constant, care îți crește prezența",
-    startingPrice: 100,
-    currency: "EUR/luna",
+    startingPrice: 500,
+    currency: "lei/lună",
     image: "/images/services/social_media.png",
     features: [
       "creare conținut și texte",
@@ -77,10 +77,10 @@ export const services: Service[] = [
   {
     slug: "brand-identity",
     number: "04",
-    title: "identitate vizuală",
+    title: "identitate vizuală + strategie",
     description: "logo, culori, tipografie și manual de brand",
-    startingPrice: 100,
-    currency: "EUR",
+    startingPrice: 200,
+    currency: "lei",
     image: "/images/services/branding.jpg",
     features: [
       "logo și variante de logo",
@@ -100,8 +100,8 @@ export const services: Service[] = [
     number: "05",
     title: "fotografie",
     description: "acoperire profesionistă pentru orice ocazie",
-    startingPrice: 100,
-    currency: "EUR",
+    startingPrice: 400,
+    currency: "lei",
     image: "/images/services/photography.jpg",
     features: [
       "acoperire eveniment de mai multe ore",
@@ -121,8 +121,8 @@ export const services: Service[] = [
     number: "06",
     title: "videografie",
     description: "producție cinematică, de la concept la montaj final",
-    startingPrice: 100,
-    currency: "EUR",
+    startingPrice: 400,
+    currency: "lei",
     image: "/images/services/videography.jpg",
     features: [
       "filmare evenimente",

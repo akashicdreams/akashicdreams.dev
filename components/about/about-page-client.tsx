@@ -190,7 +190,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            în sanscrită, &ldquo;akasha&rdquo; înseamnă eterul, substanța din care apar toate lucrurile. am ales numele pentru că fiecare proiect începe ca o idee, iar treaba noastră este să o aducem în realitate.
+                            prin liceu am început să citesc despre meditație, vise lucide și proiecție astrală. acolo am dat peste termenul &ldquo;akashic records&rdquo; și m-a fascinat.
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -199,7 +199,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.4 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--fg)] font-light"
                         >
-                            în rest, suntem foarte pământeni: livrăm la timp, răspundem la telefon și construim lucruri care funcționează.
+                            în clasa a 12-a, pentru atestatul la informatică, am construit un jurnal de vise în php și mysql: îți notai visele seara ca să ți le amintești și, în timp, să înveți să visezi lucid. l-am numit akashic dreams. numele a rămas.
                         </motion.p>
                     </motion.div>
                 </div>

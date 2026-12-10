@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ContactForm } from '@/components/contact/contact-form';
-import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/social-icons';
+import { InstagramIcon, FacebookIcon, LinkedInIcon, TikTokIcon } from '@/components/ui/social-icons';
 
 const socialLinks = [
     {
@@ -20,6 +20,11 @@ const socialLinks = [
         href: 'https://www.facebook.com/profile.php?id=61586506872768',
         icon: FacebookIcon,
     },
+    {
+        label: 'tiktok',
+        href: 'https://www.tiktok.com/@akashic.dreams',
+        icon: TikTokIcon,
+    },
 ];
 
 export function ContactCTA() {
@@ -36,8 +41,8 @@ export function ContactCTA() {
                     <p className="text-xs tracking-[0.35em] text-[var(--muted)] lowercase font-semibold mb-6">
                         contact
                     </p>
-                    <h2 className="display-lg lowercase">
-                        ai o idee? hai să îi dăm formă
+                    <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]">
+                        hai să visăm împreună
                     </h2>
                 </motion.div>
 
