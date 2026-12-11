@@ -19,7 +19,7 @@ export const services: Service[] = [
     currency: "lei",
     image: "/images/services/web.jpg",
     details:
-      "de la un site simplu de prezentare până la un magazin online cu coș și plată. se încarcă repede, arată bine pe telefon și îl găsesc oamenii pe google. îți arăt o primă variantă în câteva zile și o schimbăm împreună până e cum vrei.",
+      "de la un site simplu de prezentare până la un magazin online cu coș și plată. se încarcă repede, arată bine pe telefon și îl găsesc oamenii pe google. îți arătăm o primă variantă în câteva zile și o schimbăm împreună până e cum vrei.",
   },
   {
     slug: "mobile-application",
@@ -52,7 +52,7 @@ export const services: Service[] = [
     currency: "lei",
     image: "/images/services/branding.jpg",
     details:
-      "primești logo-ul în toate formatele de care ai nevoie, culorile și fonturile scrise undeva ca să nu le mai cauți, și șabloane de postare în canva pe care le editezi singur. ca să nu mă suni de fiecare dată când ai nevoie de o poză.",
+      "primești logo-ul în toate formatele de care ai nevoie, culorile și fonturile scrise undeva ca să nu le mai cauți, și șabloane de postare în canva pe care le editezi singur. ca să nu ne suni de fiecare dată când ai nevoie de o poză.",
   },
   {
     slug: "photography",

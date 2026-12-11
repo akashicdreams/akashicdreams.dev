@@ -76,11 +76,10 @@ export function MatrixRain({
         const resizeObserver = new ResizeObserver(resize);
         if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
 
-        const isLight = false;
 
         const animate = (time: number) => {
             if (time - lastTimeRef.current > 50) {
-                draw(ctx, canvas.width, canvas.height, isLight);
+                draw(ctx, canvas.width, canvas.height, false);
                 lastTimeRef.current = time;
             }
             animFrameRef.current = requestAnimationFrame(animate);

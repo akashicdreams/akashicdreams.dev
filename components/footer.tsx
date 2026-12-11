@@ -35,13 +35,7 @@ export function Footer() {
                                 src="/brand/logo-mark-dark.svg"
                                 alt="akashic dreams"
                                 fill
-                                className="object-contain footer-logo-dark"
-                            />
-                            <Image
-                                src="/brand/logo-mark-light.svg"
-                                alt="akashic dreams"
-                                fill
-                                className="object-contain footer-logo-light"
+                                className="object-contain"
                             />
                         </div>
                         <span className="font-display text-sm font-bold lowercase tracking-widest group-hover:opacity-70 transition-opacity">

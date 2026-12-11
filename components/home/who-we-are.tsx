@@ -47,7 +47,7 @@ export function WhoWeAre() {
                         </p>
 
                         <p className="text-lg md:text-2xl leading-relaxed lowercase">
-                            de atunci construiesc pentru alții: site-uri, aplicații,
+                            de atunci construim pentru alții: site-uri, aplicații,
                             identități vizuale, foto, video și social media
                         </p>
 

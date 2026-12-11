@@ -18,10 +18,7 @@ export function EditorialHero() {
         setMounted(true);
     }, []);
 
-    const isLight = false;
-    const logoSrc = isLight
-        ? '/brand/logo-mark-light.svg'
-        : '/brand/logo-mark-dark.svg';
+    const logoSrc = '/brand/logo-mark-dark.svg';
 
     return (
         <section className="relative overflow-hidden flex flex-col justify-center min-h-[calc(100vh-88px)] py-20 md:py-24">
@@ -49,8 +46,8 @@ export function EditorialHero() {
                         <Logo3DGate
                             src={logoSrc}
                             fallbackSrc={logoSrc}
-                            color={isLight ? '#121016' : '#f5f3f7'}
-                            accent={isLight ? '#6B2FD6' : '#AC8CFF'}
+                            color="#f5f3f7"
+                            accent="#AC8CFF"
                             zoom={2.35}
                             offsetY={-1.15}
                             fallbackTransform="scale(2.35) translateY(20%)"

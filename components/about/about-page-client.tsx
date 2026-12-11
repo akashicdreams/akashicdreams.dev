@@ -129,7 +129,7 @@ export function AboutPageClient() {
                         style={{ maxWidth: '56rem' }}
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            cine sunt
+                            cine suntem
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-16">
                             o firmă dintr-un vis
@@ -141,7 +141,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, pentru oameni faini
+                            facem site-uri, aplicații, identități vizuale, poze, video și social media. pentru oameni faini
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -279,7 +279,7 @@ export function AboutPageClient() {
                             hai să <span className="font-dream">visăm</span> împreună
                         </h2>
                         <p className="text-lg text-[var(--muted)] lowercase mb-14 max-w-md">
-                            spune-mi ce ai în cap și îți arăt o primă variantă în câteva zile
+                            spune-mi ce ai în cap și îți arătăm o primă variantă în câteva zile
                         </p>
                         <MagneticButton
                             href="/contact"
