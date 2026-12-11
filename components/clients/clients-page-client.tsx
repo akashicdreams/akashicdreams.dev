@@ -3,9 +3,6 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MatrixRain } from '@/components/ui/matrix-rain';
-import { FloatingParticles } from '@/components/ui/floating-particles';
-import { AsciiArtFigure } from '@/components/ui/ascii-figure';
 import type { ClientWithPortfolio } from '@/lib/portfolio';
 
 interface ClientsPageClientProps {
@@ -13,129 +10,162 @@ interface ClientsPageClientProps {
   serviceMap: Record<string, { title: string; number: string }>;
 }
 
-function ServiceBadge({ serviceSlug, serviceTitle }: { serviceSlug: string; serviceTitle: string }) {
+/** Same palette as the homepage panels, so the two pages read as one site. */
+const PANELS = [
+  { bg: '#AC8CFF', fg: '#0B0A0D', line: 'rgba(11,10,13,0.22)' },
+  { bg: '#14121A', fg: '#F5F3F7', line: 'rgba(245,243,247,0.20)' },
+  { bg: '#F2F0F5', fg: '#0B0A0D', line: 'rgba(11,10,13,0.18)' },
+  { bg: '#2E1F57', fg: '#F5F3F7', line: 'rgba(245,243,247,0.20)' },
+] as const;
+
+const ONE_ROW =
+  'font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]';
+
+export function ClientsPageClient({ clients }: ClientsPageClientProps) {
   return (
-    <Link
-      href={`/services/${serviceSlug}`}
-      className="inline-flex items-center gap-2 px-4 py-2 border border-[var(--border)] rounded-sm text-xs lowercase tracking-wider font-medium text-[var(--muted)] hover:border-[var(--fg)] hover:text-[var(--fg)] transition-all duration-300"
-    >
-      {serviceTitle}
-    </Link>
-  );
-}
+    <div className="min-h-screen relative">
+      <section className="container pt-40 pb-20 md:pt-48 md:pb-28">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className={ONE_ROW}
+        >
+          clienți
+        </motion.h1>
+      </section>
 
-export function ClientsPageClient({ clients, serviceMap }: ClientsPageClientProps) {
-  return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Hero */}
-      <div className="relative" style={{ paddingTop: '7rem' }}>
-        <div className="absolute inset-0 overflow-hidden">
-          <MatrixRain opacity={0.05} speed={0.5} density={0.3} />
+      {clients.length === 0 ? (
+        <div className="container pb-40 text-center">
+          <p className="text-xl text-[var(--muted)] lowercase mb-4">
+            momentan nu avem clienți aici
+          </p>
+          <Link href="/services" className="text-base lowercase accent-underline">
+            vezi serviciile
+          </Link>
         </div>
-        <FloatingParticles count={20} minSize={1} maxSize={3} />
+      ) : (
+        <div className="pb-28">
+          {clients.map((client, index) => {
+            const panel = PANELS[index % PANELS.length];
+            const num = String(index + 1).padStart(2, '0');
 
-        <div className="absolute top-28 left-1/2 -translate-x-1/2 opacity-[0.25]">
-          <AsciiArtFigure shape="diamond" rows={30} cols={36} animSpeed={2000} />
-        </div>
+            return (
+              <motion.section
+                key={client.slug}
+                id={client.slug}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                className="relative overflow-hidden scroll-mt-28"
+                style={{ background: panel.bg, color: panel.fg }}
+              >
+                {/* the index, used as a graphic rather than a label */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-8 right-4 font-display font-bold leading-none select-none"
+                  style={{
+                    fontSize: 'clamp(9rem, 22vw, 20rem)',
+                    color: panel.fg,
+                    opacity: 0.08,
+                  }}
+                >
+                  {num}
+                </span>
 
-        <div
-          className="absolute top-20 left-[-10%] w-[500px] h-[500px] rounded-full pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(255,255,255,0.025) 0%, transparent 70%)',
-            filter: 'blur(80px)',
-          }}
-        />
+                <div className="container relative z-10 py-16 md:py-24">
+                  <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 lg:gap-20 items-center">
+                    <div className="min-w-0">
+                      <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mb-10">
+                        {client.name.toLowerCase()}
+                      </h2>
 
-        <div className="container max-w-7xl mx-auto px-6 relative z-10">
-          <motion.header
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="flex flex-col items-center pt-16 pb-48 md:pt-24 md:pb-60"
-          >
-            <motion.span
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xs tracking-[0.4em] text-[var(--muted)] mb-8 lowercase font-semibold"
-            >
-              cu cine lucrăm
-            </motion.span>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold lowercase tracking-tighter mb-8 text-center">
-              clienți
-            </h1>
-          </motion.header>
-        </div>
+                      {client.website ? (
+                        <a
+                          href={client.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center font-display text-base lowercase tracking-wide px-7 py-3.5 rounded-full transition-transform duration-300 hover:scale-[1.04]"
+                          style={{ background: panel.fg, color: panel.bg }}
+                        >
+                          vezi site-ul
+                        </a>
+                      ) : (
+                        client.social && (
+                          <div className="flex flex-wrap items-center gap-3">
+                            {(
+                              [
+                                ['facebook', client.social.facebook],
+                                ['instagram', client.social.instagram],
+                                ['tiktok', client.social.tiktok],
+                                ['linkedin', client.social.linkedin],
+                              ] as const
+                            )
+                              .filter(([, href]) => Boolean(href))
+                              .map(([label, href]) => (
+                                <a
+                                  key={label}
+                                  href={href as string}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-display text-sm lowercase tracking-wide px-5 py-2.5 rounded-full transition-transform duration-300 hover:scale-[1.04]"
+                                  style={{ border: `1px solid ${panel.line}`, color: panel.fg }}
+                                >
+                                  {label}
+                                </a>
+                              ))}
+                          </div>
+                        )
+                      )}
+                    </div>
 
-        <div
-          className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-[2]"
-          style={{ background: 'linear-gradient(to top, var(--bg), transparent)' }}
-        />
-      </div>
-
-      {/* Client Cards */}
-      <div className="relative z-10 container max-w-7xl mx-auto px-6 pb-28">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-          {clients.map((client, index) => (
-            <motion.div
-              key={client.slug}
-              id={client.slug}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ delay: index * 0.08, duration: 0.6 }}
-              className="group card-glow border border-[var(--border)] rounded-sm overflow-hidden hover:border-[var(--fg)] transition-all duration-500 p-8 md:p-10 relative scroll-mt-28"
-            >
-              <div className="flex items-center gap-5 mb-6">
-                {client.icon && (
-                  <div className="flex-shrink-0 w-16 h-16 relative border border-[var(--border)] rounded-sm overflow-hidden bg-white">
-                    <Image
-                      src={client.icon}
-                      alt={client.name}
-                      fill
-                      className="object-contain p-1.5"
-                    />
+                    <div className="min-w-0">
+                      {client.showcase ? (
+                        <motion.div
+                          whileHover={{ scale: 1.015 }}
+                          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden rounded-xl"
+                          style={{
+                            border: `1px solid ${panel.line}`,
+                            boxShadow: '0 30px 70px -24px rgba(0,0,0,0.45)',
+                          }}
+                        >
+                          <Image
+                            src={client.showcase}
+                            alt={`lucrări pentru ${client.name}`}
+                            width={1024}
+                            height={768}
+                            className="w-full h-auto block"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                          />
+                        </motion.div>
+                      ) : (
+                        client.icon && (
+                          <div
+                            className="flex items-center justify-center rounded-xl p-12 aspect-[4/3]"
+                            style={{ border: `1px solid ${panel.line}` }}
+                          >
+                            <div className="relative w-full h-full">
+                              <Image
+                                src={client.icon}
+                                alt={client.name}
+                                fill
+                                className="object-contain"
+                                sizes="40vw"
+                              />
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
                   </div>
-                )}
-                <div className="flex-1 min-w-0">
-                  <h2 className="text-2xl md:text-3xl font-bold lowercase tracking-tight">
-                    {client.name.toLowerCase()}
-                  </h2>
-                  <span className="text-xs text-[var(--muted)] font-mono tracking-wider mt-1 block">
-                    {client.services.length} {client.services.length === 1 ? 'serviciu' : 'servicii'}
-                  </span>
                 </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {client.services.map((svc) => (
-                  <ServiceBadge
-                    key={svc.serviceSlug}
-                    serviceSlug={svc.serviceSlug}
-                    serviceTitle={svc.serviceTitle}
-                  />
-                ))}
-              </div>
-
-              <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
-            </motion.div>
-          ))}
+              </motion.section>
+            );
+          })}
         </div>
-
-        {clients.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-xl text-[var(--muted)] lowercase mb-4">momentan nu avem clienți aici.</p>
-            <p className="text-sm text-[var(--muted)]">
-              check back later or{' '}
-              <Link href="/services" className="underline hover:text-[var(--fg)] transition-colors">
-                vezi serviciile noastre
-              </Link>
-            </p>
-          </div>
-        )}
-      </div>
-
-      <div className="h-20" aria-hidden="true" />
+      )}
     </div>
   );
 }

@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // `next dev` and `next build` both write to .next by default, so running a
+  // build while the dev server is up wipes its cache and forces a full
+  // recompile on the next request. Verification builds set NEXT_DIST_DIR to
+  // keep out of the dev server's way; Vercel leaves it unset and gets .next.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     remotePatterns: [
       {
