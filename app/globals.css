@@ -30,10 +30,15 @@
   --inverse-muted: oklch(42% 0 0);
   --inverse-border: oklch(85% 0 0);
   --nav-bg: rgba(0, 0, 0, 0.85);
-  /* Astral violet - the single brand accent, used sparingly */
-  --accent: oklch(72% 0.18 295);
+  /* Astral violet. Hue 305 is sampled from the 2022 dream journal, whose
+     dominant violet sat at ~307 - the brand's own first colour, not a
+     fresh pick. The old 295 read colder and more indigo than the original. */
+  --accent: oklch(72% 0.175 305);
+  /* the deep end of the same ramp, for panels and surfaces */
+  --accent-deep: oklch(26% 0.105 303);
+  --accent-soft: oklch(88% 0.065 305);
   /* Accent for use on inverted (light-in-dark-mode) sections */
-  --inverse-accent: oklch(48% 0.21 295);
+  --inverse-accent: oklch(48% 0.20 305);
 }
 
 [data-theme="light"] {
@@ -50,8 +55,10 @@
   --inverse-muted: oklch(70% 0 0);
   --inverse-border: oklch(28% 0 0);
   --nav-bg: rgba(255, 255, 255, 0.85);
-  --accent: oklch(48% 0.21 295);
-  --inverse-accent: oklch(72% 0.18 295);
+  --accent: oklch(48% 0.20 305);
+  --accent-deep: oklch(24% 0.10 303);
+  --accent-soft: oklch(92% 0.045 305);
+  --inverse-accent: oklch(72% 0.175 305);
 }
 
 /* Reset lives in the base layer so Tailwind spacing utilities
