@@ -55,6 +55,9 @@ export function Navigation() {
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent ${
                 solid ? 'nav-solid' : 'bg-transparent'
             }`}
+            // the bar's own background covers the notch; the row below it is
+            // pushed clear of the camera by the inset
+            style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
         >
             {/* Desktop: logo left / links centered / contact right */}
             <div className="container grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center h-[88px] gap-6">

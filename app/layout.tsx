@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Rajdhani, Inter, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
@@ -33,6 +33,15 @@ const instrumentSerif = Instrument_Serif({
 const SITE_TITLE = 'akashic dreams | creare site-uri și aplicații în bistrița-năsăud';
 const SITE_DESCRIPTION =
   'studio de software și creație din sângeorz-băi. creare site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media pentru afaceri din bistrița-năsăud.';
+
+// viewportFit 'cover' lets the page fill the screen on notched iphones, so the
+// fixed nav can sit flush at the very top instead of leaving a strip of page
+// visible above it. The nav then pads itself down by the safe-area inset.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -88,7 +97,7 @@ export default function RootLayout({
               '@type': 'ProfessionalService',
               name: 'akashic dreams',
               description:
-                'studio de software și creație: site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media.',
+                'te ajutăm să visezi: site-uri, aplicații mobile, identitate vizuală, fotografie, video și social media.',
               url: 'https://akashicdreams.dev',
               email: 'admin@akashicdreams.dev',
               telephone: '+40741963166',

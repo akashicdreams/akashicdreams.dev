@@ -10,6 +10,7 @@ import { MatrixRain } from '@/components/ui/matrix-rain';
 import { FloatingParticles } from '@/components/ui/floating-particles';
 import { AsciiArtFigure } from '@/components/ui/ascii-figure';
 import { PortfolioSection } from '@/components/portfolio/portfolio-section';
+import { MagneticButton } from '@/components/ui/magnetic-button';
 import { useServiceTransition } from '@/components/providers/service-transition-provider';
 
 const shapes: Record<string, 'diamond' | 'circle' | 'triangle' | 'hexagon' | 'code-block'> = {
@@ -122,65 +123,6 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                 </div>
             </section>
 
-            <div className="section-divider" />
-
-            {/* ─── FEATURES ─── */}
-            <section className="relative py-44 md:py-52 overflow-hidden">
-                <div className="absolute inset-0">
-                    <MatrixRain opacity={0.03} speed={0.4} density={0.2} />
-                </div>
-                <FloatingParticles count={10} minSize={1} maxSize={3} />
-
-                <div className="container max-w-7xl mx-auto px-6 relative z-10">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="flex flex-col items-center text-center mb-28 md:mb-36"
-                    >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            what&apos;s included
-                        </span>
-                        <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
-                            features
-                        </h2>
-                    </motion.div>
-
-                    {/* Feature cards grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-                        {service.features.map((feature, i) => (
-                            <motion.div
-                                key={feature}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: '-30px' }}
-                                transition={{ duration: 0.5, delay: i * 0.08 }}
-                                className="group relative border border-[var(--border)] rounded-sm p-8 md:p-10 hover:border-[var(--fg)] transition-all duration-500 overflow-hidden card-glow text-center"
-                            >
-                                {/* Background number */}
-                                <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[6rem] md:text-[7rem] font-bold text-[var(--fg)] opacity-[0.03] leading-none font-mono select-none pointer-events-none">
-                                    {String(i + 1).padStart(2, '0')}
-                                </span>
-
-                                {/* Content */}
-                                <div className="relative z-10">
-                                    <span className="text-xs font-mono text-[var(--muted)] tracking-wider font-semibold block mb-4">
-                                        {String(i + 1).padStart(2, '0')}
-                                    </span>
-                                    <span className="text-lg md:text-xl lowercase font-medium leading-snug">
-                                        {feature}
-                                    </span>
-                                </div>
-
-                                {/* Hover accent */}
-                                <div className="absolute bottom-0 left-0 w-full h-px bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {portfolioItems.length > 0 && (
                 <>
                     <div className="section-divider" />
@@ -232,15 +174,14 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                                 <p className="text-sm text-[var(--muted)] lowercase mb-14" style={{ maxWidth: '24rem' }}>
                                     costul final depinde de complexitatea proiectului
                                 </p>
-                                <Link
+                                <MagneticButton
                                     href="/contact"
-                                    className="group relative inline-block px-16 py-6 text-lg lowercase tracking-wider font-bold rounded-sm overflow-hidden transition-all duration-500 border-2 border-[var(--fg)]"
+                                    variant="solid"
+                                    strength={0.4}
+                                    className="font-display !px-14 !py-5 !text-lg"
                                 >
-                                    <span className="relative z-10 group-hover:text-[var(--bg)] transition-colors duration-500">
-                                        get in touch
-                                    </span>
-                                    <div className="absolute inset-0 bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-                                </Link>
+                                    contact
+                                </MagneticButton>
                             </div>
                         </div>
                     </motion.div>
@@ -259,9 +200,6 @@ export function ServicePageClient({ service, allServices, portfolioItems = [] }:
                         transition={{ duration: 0.8 }}
                         className="flex flex-col items-center text-center mb-20"
                     >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            mai departe
-                        </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
                             alte servicii
                         </h2>

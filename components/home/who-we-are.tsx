@@ -11,7 +11,7 @@ import Image from 'next/image';
  */
 export function WhoWeAre() {
     return (
-        <section className="on-inverse bg-[var(--inverse-bg)] text-[var(--inverse-fg)] relative z-10 overflow-hidden">
+        <section className="relative z-10 overflow-hidden" style={{ background: '#160F2B', color: '#F5F3F7' }}>
             {/* the violet the first version of akashic dreams was built in */}
             <div
                 aria-hidden
@@ -28,7 +28,8 @@ export function WhoWeAre() {
                         transition={{ duration: 0.7 }}
                         className="lg:col-span-6 space-y-8"
                     >
-                        <p className="text-xs tracking-[0.4em] lowercase font-semibold text-[var(--inverse-muted)]">
+                        <p className="text-xs tracking-[0.4em] lowercase font-semibold"
+                            style={{ color: 'rgba(245,243,247,0.55)' }}>
                             2022 · primul proiect
                         </p>
 
@@ -38,7 +39,8 @@ export function WhoWeAre() {
                             <span className="font-dream" style={{ color: '#AC8CFF' }}>jurnal de vise</span>
                         </h2>
 
-                        <p className="text-lg md:text-2xl leading-relaxed lowercase text-[var(--inverse-muted)]">
+                        <p className="text-lg md:text-2xl leading-relaxed lowercase"
+                            style={{ color: 'rgba(245,243,247,0.72)' }}>
                             în clasa a 12-a am construit un site unde îți scriai visele, ca
                             să înveți să visezi lucid. l-am numit akashic dreams. a fost
                             primul lucru pe care l-am construit singur
@@ -50,7 +52,15 @@ export function WhoWeAre() {
                         </p>
 
                         <div className="pt-4">
-                            <Link href="/about" className="arrow-link text-lg lowercase">
+                            <Link
+                                href="/about"
+                                className="group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base lowercase font-semibold tracking-tight transition-all duration-300"
+                                style={{
+                                    color: '#AC8CFF',
+                                    border: '1px solid rgba(172,140,255,0.45)',
+                                    background: 'rgba(172,140,255,0.08)',
+                                }}
+                            >
                                 toată povestea
                             </Link>
                         </div>
@@ -65,12 +75,15 @@ export function WhoWeAre() {
                         className="lg:col-span-6"
                     >
                         <div
-                            className="overflow-hidden rounded-xl"
+                            className="overflow-hidden rounded-xl p-2"
                             style={{
-                                border: '1px solid rgba(245,243,247,0.14)',
+                                background:
+                                    'linear-gradient(145deg, rgba(172,140,255,0.22), rgba(138,74,243,0.10))',
+                                border: '1px solid rgba(172,140,255,0.28)',
                                 boxShadow: '0 40px 80px -24px rgba(0,0,0,0.75)',
                             }}
                         >
+                            <div className="overflow-hidden rounded-lg">
                             <Image
                                 src="/images/dream-journal/jurnal.webp"
                                 alt="visele înregistrate în akashic dreams, cele lucide colorate"
@@ -79,6 +92,7 @@ export function WhoWeAre() {
                                 className="w-full h-auto block"
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
+                            </div>
                         </div>
                     </motion.div>
                 </div>

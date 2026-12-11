@@ -50,7 +50,7 @@ export function Footer() {
                     </Link>
 
                     <p className="text-xs text-[var(--muted)] lowercase tracking-wider leading-relaxed">
-                        studio de software și creație
+                        te ajutăm să <span className="font-dream">visezi</span>
                         <br />
                         sângeorz-băi, românia
                     </p>

@@ -19,17 +19,17 @@ interface Pillar {
 const pillars: Pillar[] = [
     {
         key: 'development',
-        label: 'development',
+        label: 'dezvoltare',
         slugs: ['website-development', 'mobile-application'],
     },
     {
         key: 'design',
-        label: 'design',
+        label: 'vizual',
         slugs: ['brand-identity', 'photography', 'videography'],
     },
     {
         key: 'growth',
-        label: 'growth',
+        label: 'creștere',
         slugs: ['social-media-management'],
     },
 ];

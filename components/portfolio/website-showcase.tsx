@@ -52,11 +52,6 @@ export function WebsiteShowcase({ items }: WebsiteShowcaseProps) {
           )}
 
           <div className="p-8 md:p-10">
-            {project.clientName && (
-              <span className="text-xs tracking-[0.3em] text-[var(--muted)] font-mono font-semibold block mb-3">
-                {project.clientName.toLowerCase()}
-              </span>
-            )}
             <h3 className="text-2xl font-bold mb-3 lowercase tracking-tight group-hover:tracking-normal transition-all duration-300">
               {project.title.toLowerCase()}
             </h3>
@@ -64,18 +59,6 @@ export function WebsiteShowcase({ items }: WebsiteShowcaseProps) {
               {project.description.toLowerCase()}
             </p>
 
-            {project.stack && project.stack.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="text-xs px-4 py-2 border border-[var(--border)] rounded-sm lowercase font-medium text-[var(--muted)] group-hover:border-[var(--fg)] group-hover:text-[var(--fg)] transition-all duration-300"
-                  >
-                    {tech.toLowerCase()}
-                  </span>
-                ))}
-              </div>
-            )}
 
             {project.url && (
               <div className="pt-6 border-t border-[var(--border)]">
