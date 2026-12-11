@@ -102,30 +102,19 @@ export function OriginStory() {
                             bibliotecă în care ar fi scris tot ce s-a întâmplat vreodată
                         </p>
                         <p>
-                            în clasa a 12-a aveam de făcut atestatul la informatică.
-                            tocmai învățasem php și sql, așa că am construit un jurnal
-                            de vise: îți notai visul dimineața, îi dădeai notă la
-                            claritate și la somn, iar cele lucide apăreau colorate
+                            în clasa a 12-a aveam de făcut atestatul la informatică, așa
+                            că am construit un jurnal de vise. ideea era simplă: dacă îți
+                            scrii visele dimineață, începi să ți le amintești, iar când
+                            ți le amintești bine poți ajunge să îți dai seama, în vis, că
+                            visezi. asta înseamnă{' '}
+                            <span style={{ color: '#F5F3F7' }}>vis lucid</span>: ești
+                            conștient că visezi și poți decide ce se întâmplă mai departe
                         </p>
                         <p style={{ color: '#F5F3F7' }}>
                             l-am numit akashic dreams. a fost primul lucru pe care l-am
                             construit singur și motivul pentru care am ajuns în IT
                         </p>
 
-                        <div
-                            className="pt-6 flex flex-wrap gap-2"
-                            style={{ color: 'rgba(245,243,247,0.55)' }}
-                        >
-                            {['php', 'mysql', 'bootstrap', 'jquery'].map((t) => (
-                                <span
-                                    key={t}
-                                    className="text-xs tracking-[0.2em] lowercase px-4 py-2 rounded-full"
-                                    style={{ border: '1px solid rgba(245,243,247,0.22)' }}
-                                >
-                                    {t}
-                                </span>
-                            ))}
-                        </div>
 
                         <a
                             href="https://github.com/sorecauadrian/akashic_dreams"

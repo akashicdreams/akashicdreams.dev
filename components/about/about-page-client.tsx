@@ -7,6 +7,7 @@ import { MatrixRain } from '@/components/ui/matrix-rain';
 import { FloatingParticles } from '@/components/ui/floating-particles';
 import { AsciiArtFigure } from '@/components/ui/ascii-figure';
 import { OriginStory } from './origin-story';
+import { MagneticButton } from '@/components/ui/magnetic-button';
 
 const team = [
     {
@@ -108,7 +109,6 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.7 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            sunt adi.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -141,7 +141,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, pentru oameni care vor ceva făcut cum trebuie, oriunde ar fi
+                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, pentru oameni faini
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -281,15 +281,14 @@ export function AboutPageClient() {
                         <p className="text-lg text-[var(--muted)] lowercase mb-14 max-w-md">
                             spune-mi ce ai în cap și îți arăt o primă variantă în câteva zile
                         </p>
-                        <Link
+                        <MagneticButton
                             href="/contact"
-                            className="group relative inline-block px-16 py-6 text-lg lowercase tracking-wider font-bold rounded-sm overflow-hidden transition-all duration-500 border-2 border-[var(--fg)]"
+                            variant="solid"
+                            strength={0.4}
+                            className="font-display !px-14 !py-5 !text-lg"
                         >
-                            <span className="relative z-10 group-hover:text-[var(--bg)] transition-colors duration-500">
-                                contact
-                            </span>
-                            <div className="absolute inset-0 bg-[var(--fg)] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-                        </Link>
+                            hai să vorbim
+                        </MagneticButton>
                     </motion.div>
                 </div>
             </section>
