@@ -103,15 +103,9 @@ export function ServicesListClient({ services }: ServicesListClientProps) {
                     transition={{ duration: 0.7 }}
                     className="max-w-3xl mb-14 md:mb-20"
                 >
-                    <p className="text-xs tracking-[0.35em] text-[var(--muted)] lowercase font-semibold mb-6">
-                        ce putem crea împreună
-                    </p>
-                    <h1 className="display-lg lowercase mb-6">
-                        ce facem
+                    <h1 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]">
+                        servicii
                     </h1>
-                    <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
-                        o singură echipă pentru tot ce arată afacerea ta lumii.
-                    </p>
                 </motion.header>
 
                 <div className="flex flex-col gap-5 md:gap-8">

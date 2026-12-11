@@ -14,7 +14,7 @@ import * as THREE from 'three';
 const DEPTH = 26;
 /* The mark is flat, so a full 360 spin turns it edge-on and it vanishes.
    Oscillating keeps the face readable while still showing the extrusion. */
-const SWING_RADIANS = 0.6;
+const SWING_RADIANS = 0.38;
 const SWING_SPEED = 0.7;
 
 function ExtrudedMark({ src, color, zoom = 1, offsetY = 0 }: { src: string; color: string; zoom?: number; offsetY?: number }) {
@@ -65,11 +65,11 @@ function ExtrudedMark({ src, color, zoom = 1, offsetY = 0 }: { src: string; colo
         elapsed.current += delta;
 
         // Swing around Y, nudged by the pointer so it feels responsive.
-        const pointerPull = state.pointer.x * 0.35;
+        const pointerPull = state.pointer.x * 0.18;
         const targetY = Math.sin(elapsed.current * SWING_SPEED) * SWING_RADIANS + pointerPull;
         group.current.rotation.y += (targetY - group.current.rotation.y) * 0.08;
 
-        const targetX = (state.pointer.y * viewport.height) / 32;
+        const targetX = (state.pointer.y * viewport.height) / 48;
         group.current.rotation.x += (targetX - group.current.rotation.x) * 0.05;
     });
 

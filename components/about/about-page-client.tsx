@@ -107,7 +107,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.7 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            sunt adi. construiesc site-uri, aplicații și identități vizuale din sângeorz-băi.
+                            akashic dreams e de unde vine numele sub care lucrez. în spatele lui sunt eu, adi, din sângeorz-băi.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -128,10 +128,10 @@ export function AboutPageClient() {
                         style={{ maxWidth: '56rem' }}
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            cine suntem
+                            cine sunt
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-16">
-                            un studio mic, cu tot ce ai nevoie
+                            un om, nu o firmă
                         </h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -140,7 +140,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            akashic dreams este un studio mic din sângeorz-băi, bistrița-năsăud. construim site-uri și aplicații, facem identități vizuale, fotografiem, filmăm și administrăm social media pentru afaceri din județ.
+                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, de la cap la coadă, pentru afaceri din bistrița-năsăud.
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -149,7 +149,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.4 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--fg)] font-light"
                         >
-                            diferența este că le facem pe toate. majoritatea firmelor lucrează cu un programator, o firmă de social media și un fotograf separat. la noi, totul vine de la aceiași oameni, cu aceeași direcție vizuală.
+                            asta înseamnă că nu coordonezi un programator, o firmă de social media și un fotograf separat. vorbești cu un singur om, care le face pe toate și le ține în aceeași direcție.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -178,10 +178,10 @@ export function AboutPageClient() {
                         style={{ maxWidth: '56rem' }}
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            numele
+                            de unde vine numele
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-16">
-                            de ce akashic dreams?
+                            a început cu un jurnal de vise
                         </h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -190,7 +190,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            prin liceu am început să citesc despre meditație, vise lucide și proiecție astrală. acolo am dat peste termenul &ldquo;akashic records&rdquo; și m-a fascinat.
+                            prin ultimii ani de liceu am început să citesc despre meditație, vise lucide și proiecție astrală. acolo am dat peste &ldquo;akashic records&rdquo;, o bibliotecă în care ar fi scris tot ce s-a întâmplat vreodată. mi-a rămas în cap.
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -199,7 +199,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.4 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--fg)] font-light"
                         >
-                            în clasa a 12-a, pentru atestatul la informatică, am construit un jurnal de vise în php și mysql: îți notai visele seara ca să ți le amintești și, în timp, să înveți să visezi lucid. l-am numit akashic dreams. numele a rămas.
+                            în clasa a 12-a, la liviu rebreanu, aveam de făcut atestatul la informatică. tocmai învățasem php și sql, așa că am construit un jurnal de vise: îți notai visele, le dădeai notă la claritate, la somn și la starea de dimineață, iar cele lucide apăreau colorate. l-am numit akashic dreams. a fost primul meu proiect și așa am intrat în IT. numele a rămas.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -226,10 +226,10 @@ export function AboutPageClient() {
                         className="flex flex-col items-center text-center mb-28 md:mb-36"
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            oamenii
+                            un om, trei roluri
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
-                            echipa
+                            adi
                         </h2>
                     </motion.div>
 
@@ -321,13 +321,13 @@ export function AboutPageClient() {
                         className="text-center flex flex-col items-center"
                     >
                         <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            hai să creăm
+                            mai departe
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-10">
-                            gata să construim ceva?
+                            hai să visăm împreună
                         </h2>
                         <p className="text-lg text-[var(--muted)] lowercase mb-14 max-w-md">
-                            site, aplicație, brand sau poveste vizuală. spune-ne ce ai nevoie și ne ocupăm.
+                            spune-mi ce ai în cap și pornim de la un mock.
                         </p>
                         <Link
                             href="/contact"

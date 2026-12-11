@@ -16,15 +16,9 @@ export function PortfolioGrid({ clients }: { clients: ClientWithPortfolio[] }) {
                     transition={{ duration: 0.7 }}
                     className="max-w-3xl mb-16 md:mb-24"
                 >
-                    <p className="text-xs tracking-[0.35em] text-[var(--muted)] lowercase font-semibold mb-6">
+                    <h1 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]">
                         portofoliu
-                    </p>
-                    <h1 className="display-lg lowercase mb-6">
-                        proiectele noastre
                     </h1>
-                    <p className="text-lg md:text-xl text-[var(--muted)] lowercase leading-relaxed">
-                        pentru fiecare client, tot ce am construit împreună.
-                    </p>
                 </motion.header>
 
                 {clients.length === 0 ? (

@@ -52,9 +52,9 @@ export function EditorialHero() {
                             fallbackSrc={logoSrc}
                             color={isLight ? '#121016' : '#f5f3f7'}
                             accent={isLight ? '#6B2FD6' : '#AC8CFF'}
-                            zoom={2.75}
-                            offsetY={-1.45}
-                            fallbackTransform="scale(2.75) translateY(24%)"
+                            zoom={2.35}
+                            offsetY={-1.15}
+                            fallbackTransform="scale(2.35) translateY(20%)"
                             className="absolute inset-0"
                         />
                     </motion.div>
@@ -103,13 +103,13 @@ export function EditorialHero() {
                                 href="/contact"
                                 className="group relative font-display px-8 py-4 rounded-full text-lg lowercase tracking-wide overflow-hidden bg-[var(--fg)] text-[var(--bg)] transition-transform duration-300 hover:scale-[1.03]"
                             >
-                                <span className="relative z-10">contact</span>
+                                <span className="relative z-10">hai să vorbim</span>
                             </Link>
                             <Link
                                 href="/portfolio"
                                 className="font-display px-8 py-4 rounded-full text-lg lowercase tracking-wide border border-[var(--border)] hover:border-[var(--fg)] transition-colors duration-300"
                             >
-                                vezi ce am făcut
+                                vezi ce-am construit
                             </Link>
                         </motion.div>
                     </div>
