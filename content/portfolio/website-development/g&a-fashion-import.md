@@ -8,4 +8,4 @@ thumbnail: "/clients/g&a-fashion-import/showcase.jpg"
 featured: true
 ---
 
-site de prezentare pentru g&a fashion import.
+magazin online pentru g&a fashion import, cu coș, plată și gestiunea produselor.

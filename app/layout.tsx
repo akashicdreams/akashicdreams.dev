@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Rajdhani, Inter, Instrument_Serif } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/providers/theme-provider';
 import { ServiceTransitionProvider } from '@/components/providers/service-transition-provider';
 import { Navigation } from '@/components/navigation';
 import { SmoothScroll } from '@/components/providers/smooth-scroll';
@@ -86,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ro" suppressHydrationWarning>
+    <html lang="ro" data-theme="dark" suppressHydrationWarning>
       <body className={`${rajdhani.variable} ${inter.variable} ${instrumentSerif.variable} antialiased`}>
         {/* Local business structured data - helps google connect the studio to the area it serves */}
         <script
@@ -119,7 +118,6 @@ export default function RootLayout({
             }),
           }}
         />
-        <ThemeProvider>
           <ServiceTransitionProvider>
             <SmoothScroll />
             <CustomCursor />
@@ -129,7 +127,6 @@ export default function RootLayout({
             <main className="pt-[88px]">{children}</main>
             <Footer />
           </ServiceTransitionProvider>
-        </ThemeProvider>
       </body>
     </html>
   );

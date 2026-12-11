@@ -55,9 +55,10 @@ export function ContactForm() {
                     type="text"
                     id="name"
                     required
+                    placeholder="cum te cheamă"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-6 py-5 text-base bg-transparent border border-[var(--border)] rounded-sm focus:border-[var(--fg)] outline-none transition-all"
+                    className="field"
                 />
             </div>
 
@@ -69,9 +70,10 @@ export function ContactForm() {
                     type="email"
                     id="email"
                     required
+                    placeholder="adresa ta de email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-6 py-5 text-base bg-transparent border border-[var(--border)] rounded-sm focus:border-[var(--fg)] outline-none transition-all"
+                    className="field"
                 />
             </div>
 
@@ -82,10 +84,11 @@ export function ContactForm() {
                 <textarea
                     id="message"
                     required
+                    placeholder="spune-mi ce ai în cap"
                     rows={7}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-6 py-5 text-base bg-transparent border border-[var(--border)] rounded-sm focus:border-[var(--fg)] outline-none transition-all resize-none"
+                    className="field"
                 />
             </div>
 
@@ -93,7 +96,7 @@ export function ContactForm() {
                 <button
                     type="submit"
                     disabled={status === 'loading' || status === 'success'}
-                    className="group relative w-full overflow-hidden rounded-full px-12 py-5 font-display text-lg lowercase font-semibold tracking-tight text-[#120C22] transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="group relative w-full overflow-hidden rounded-full px-8 py-4 font-display text-lg lowercase font-semibold tracking-tight text-[#120C22] transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
                     <span
                         aria-hidden

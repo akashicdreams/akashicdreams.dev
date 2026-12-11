@@ -608,3 +608,42 @@ select:focus-visible {
   /* the serif sits optically smaller next to Rajdhani at the same size */
   font-size: 1.08em;
 }
+
+/* ───────────────────────────────────────────────
+   Contact fields. A hairline rectangle on a dark
+   page reads as unfinished; these sit on a faint
+   raised surface and light up violet on focus.
+   ─────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  font-size: 1rem;
+  color: var(--fg);
+  background: color-mix(in oklch, var(--fg) 4%, transparent);
+  border: 1px solid color-mix(in oklch, var(--fg) 12%, transparent);
+  border-radius: 0.875rem;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.field::placeholder {
+  color: color-mix(in oklch, var(--fg) 32%, transparent);
+}
+
+.field:hover {
+  border-color: color-mix(in oklch, var(--fg) 22%, transparent);
+}
+
+.field:focus {
+  border-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 7%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--accent) 16%, transparent);
+}
+
+textarea.field {
+  resize: none;
+  line-height: 1.6;
+}

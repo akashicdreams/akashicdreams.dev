@@ -54,14 +54,29 @@ export function WhoWeAre() {
                         <div className="pt-4">
                             <Link
                                 href="/about"
-                                className="group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base lowercase font-semibold tracking-tight transition-all duration-300"
-                                style={{
-                                    color: '#AC8CFF',
-                                    border: '1px solid rgba(172,140,255,0.45)',
-                                    background: 'rgba(172,140,255,0.08)',
-                                }}
+                                className="group inline-flex items-center gap-4 text-xl md:text-2xl lowercase font-display font-semibold tracking-tight"
+                                style={{ color: '#F5F3F7' }}
                             >
-                                toată povestea
+                                <span
+                                    className="relative pb-1"
+                                    style={{
+                                        backgroundImage: 'linear-gradient(#AC8CFF, #AC8CFF)',
+                                        backgroundSize: '100% 1px',
+                                        backgroundPosition: '0 100%',
+                                        backgroundRepeat: 'no-repeat',
+                                    }}
+                                >
+                                    toată povestea
+                                </span>
+                                <span
+                                    aria-hidden
+                                    className="grid place-items-center w-11 h-11 rounded-full shrink-0 transition-transform duration-500 ease-out group-hover:translate-x-1.5"
+                                    style={{ background: '#AC8CFF', color: '#160F2B' }}
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M2 8h12M9 3l5 5-5 5" />
+                                    </svg>
+                                </span>
                             </Link>
                         </div>
                     </motion.div>

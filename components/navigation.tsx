@@ -3,10 +3,8 @@
 import Link from 'next/link';
 import { MagneticButton } from '@/components/ui/magnetic-button';
 import { usePathname } from 'next/navigation';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 
 const navItems = [
@@ -19,7 +17,6 @@ const navItems = [
 
 export function Navigation() {
     const pathname = usePathname();
-    const { theme } = useTheme();
     const [mounted, setMounted] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
@@ -41,9 +38,7 @@ export function Navigation() {
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const logoSrc = mounted && theme === 'light'
-        ? '/brand/logo-mark-light.svg'
-        : '/brand/logo-mark-dark.svg';
+    const logoSrc = '/brand/logo-mark-dark.svg';
 
     const solid = scrolled || isOpen;
 
@@ -105,9 +100,8 @@ export function Navigation() {
                     })}
                 </div>
 
-                {/* Right: theme toggle + contact CTA */}
+                {/* Right: contact CTA */}
                 <div className="hidden md:flex items-center justify-self-end gap-6">
-                    <ThemeToggle />
                     <MagneticButton
                         href="/contact"
                         variant="solid"
@@ -118,9 +112,8 @@ export function Navigation() {
                     </MagneticButton>
                 </div>
 
-                {/* Mobile: theme toggle + burger */}
+                {/* Mobile: burger */}
                 <div className="flex items-center justify-self-end gap-4 md:hidden">
-                    <ThemeToggle />
                     <button
                         onClick={() => setIsOpen(!isOpen)}
                         className="p-2 -mr-2 text-[var(--fg)]"

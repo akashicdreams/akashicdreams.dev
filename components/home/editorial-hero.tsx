@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { MagneticButton } from '@/components/ui/magnetic-button';
 import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import { Logo3DGate } from '@/components/ui/logo-3d-gate';
 
 const fadeUp = {
@@ -13,14 +12,13 @@ const fadeUp = {
 };
 
 export function EditorialHero() {
-    const { theme } = useTheme();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    const isLight = mounted && theme === 'light';
+    const isLight = false;
     const logoSrc = isLight
         ? '/brand/logo-mark-light.svg'
         : '/brand/logo-mark-dark.svg';

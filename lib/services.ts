@@ -19,7 +19,7 @@ export const services: Service[] = [
     currency: "lei",
     image: "/images/services/web.jpg",
     details:
-      "construim site-uri de la zero, cu tehnologii moderne. fiecare site este optimizat pentru viteză, google și conversii. fie că ai nevoie de o pagină de prezentare sau de un site complet pentru firmă, primești cod curat care chiar performează.",
+      "de la un site simplu de prezentare până la un magazin online cu coș și plată. se încarcă repede, arată bine pe telefon și îl găsesc oamenii pe google. îți arăt o primă variantă în câteva zile și o schimbăm împreună până e cum vrei.",
   },
   {
     slug: "mobile-application",
@@ -30,7 +30,7 @@ export const services: Service[] = [
     currency: "lei",
     image: "/images/services/mobile.jpg",
     details:
-      "o singură aplicație care merge și pe iphone, și pe android. mă ocup de tot până ajunge publicată în app store și google play, inclusiv de conturile de developer și de ce cer ei la verificare. tu primești aplicația, nu o listă de termeni.",
+      "o singură aplicație care merge și pe iphone, și pe android, publicată în app store și google play.",
   },
   {
     slug: "social-media-management",
@@ -74,7 +74,7 @@ export const services: Service[] = [
     currency: "lei",
     image: "/images/services/videography.jpg",
     details:
-      "de la evenimente la clipuri de promovare, producem video cinematic care spune povestea ta. filmez cu telefonul tău în minte: vertical pentru reels și tiktok, scurt, cu primele două secunde făcute să oprească scrollul. primești fișierele gata de postat, nu un film de 10 minute pe care nu îl vede nimeni.",
+      "de la evenimente la clipuri de promovare, producem video cinematic care spune povestea ta. facem și tiktok-uri filmate cu telefonul, repede și natural, dar și video-uri super profi cu aparat profesional. depinde ce îți trebuie: ceva de postat săptămâna asta sau un material pe care îl ții ani de zile.",
   },
 ];
 

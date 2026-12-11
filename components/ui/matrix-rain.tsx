@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from 'react';
-import { useTheme } from 'next-themes';
 
 interface MatrixRainProps {
     opacity?: number;
@@ -17,7 +16,6 @@ export function MatrixRain({
     className = '',
 }: MatrixRainProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const { theme } = useTheme();
     const animFrameRef = useRef<number>(0);
     const dropsRef = useRef<number[]>([]);
     const lastTimeRef = useRef<number>(0);
@@ -78,7 +76,7 @@ export function MatrixRain({
         const resizeObserver = new ResizeObserver(resize);
         if (canvas.parentElement) resizeObserver.observe(canvas.parentElement);
 
-        const isLight = theme === 'light';
+        const isLight = false;
 
         const animate = (time: number) => {
             if (time - lastTimeRef.current > 50) {
@@ -94,7 +92,7 @@ export function MatrixRain({
             cancelAnimationFrame(animFrameRef.current);
             resizeObserver.disconnect();
         };
-    }, [theme, draw]);
+    }, [draw]);
 
     return (
         <canvas
