@@ -4,6 +4,7 @@ import './globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { ServiceTransitionProvider } from '@/components/providers/service-transition-provider';
 import { Navigation } from '@/components/navigation';
+import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { Footer } from '@/components/footer';
 import { LoadingScreen } from '@/components/loading-screen';
 import { CustomCursor } from '@/components/ui/custom-cursor';
@@ -102,6 +103,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <ServiceTransitionProvider>
+            <SmoothScroll />
             <CustomCursor />
             <PageTransitionBar />
             <LoadingScreen />
