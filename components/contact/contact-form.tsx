@@ -93,10 +93,27 @@ export function ContactForm() {
                 <button
                     type="submit"
                     disabled={status === 'loading' || status === 'success'}
-                    className="w-full px-12 py-5 text-lg lowercase tracking-wider font-bold rounded-sm hover:opacity-80 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ backgroundColor: 'var(--fg)', color: 'var(--bg)' }}
+                    className="group relative w-full overflow-hidden rounded-full px-12 py-5 font-display text-lg lowercase font-semibold tracking-tight text-[#120C22] transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
-                    {status === 'loading' ? 'se trimite...' : status === 'success' ? 'mesaj trimis!' : 'trimite'}
+                    <span
+                        aria-hidden
+                        className="absolute inset-0 rounded-full"
+                        style={{
+                            background:
+                                'linear-gradient(110deg, #C9AEFF 0%, #AC8CFF 45%, #8A4AF3 100%)',
+                        }}
+                    />
+                    <span
+                        aria-hidden
+                        className="absolute inset-0 -translate-x-full transition-transform duration-[900ms] ease-out group-hover:translate-x-full group-disabled:translate-x-full"
+                        style={{
+                            background:
+                                'linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.55) 50%, transparent 80%)',
+                        }}
+                    />
+                    <span className="relative z-10">
+                        {status === 'loading' ? 'se trimite...' : status === 'success' ? 'mesaj trimis!' : 'trimite'}
+                    </span>
                 </button>
             </div>
 

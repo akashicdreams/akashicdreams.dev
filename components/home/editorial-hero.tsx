@@ -80,7 +80,7 @@ export function EditorialHero() {
                                 hai să
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.32 }} className="block">
-                                <span className="text-[var(--accent)]">visăm</span>
+                                <span className="font-dream text-[var(--accent)]">visăm</span>
                             </motion.span>
                             <motion.span {...fadeUp} transition={{ duration: 0.7, delay: 0.44 }} className="block">
                                 împreună
@@ -101,7 +101,7 @@ export function EditorialHero() {
                             className="flex flex-wrap items-center gap-4 mt-10"
                         >
                             <MagneticButton href="/contact" variant="solid" className="font-display text-lg">
-                                hai să vorbim
+                                contact
                             </MagneticButton>
                             <MagneticButton href="/portfolio" variant="ghost" className="font-display text-lg">
                                 vezi ce-am construit

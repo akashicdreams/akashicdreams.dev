@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Rajdhani, Inter } from 'next/font/google';
+import { Rajdhani, Inter, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { ServiceTransitionProvider } from '@/components/providers/service-transition-provider';
@@ -19,6 +19,15 @@ const rajdhani = Rajdhani({
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+});
+
+// The dream half of the brand. Italic only, for single emphasised words -
+// never body text, where it would fight Rajdhani instead of offsetting it.
+const instrumentSerif = Instrument_Serif({
+  weight: '400',
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-serif',
 });
 
 const SITE_TITLE = 'akashic dreams | creare site-uri și aplicații în bistrița-năsăud';
@@ -69,7 +78,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ro" suppressHydrationWarning>
-      <body className={`${rajdhani.variable} ${inter.variable} antialiased`}>
+      <body className={`${rajdhani.variable} ${inter.variable} ${instrumentSerif.variable} antialiased`}>
         {/* Local business structured data - helps google connect the studio to the area it serves */}
         <script
           type="application/ld+json"

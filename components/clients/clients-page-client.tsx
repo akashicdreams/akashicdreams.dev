@@ -64,14 +64,6 @@ export function ClientsPageClient({ clients, serviceMap }: ClientsPageClientProp
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold lowercase tracking-tighter mb-8 text-center">
               clienți
             </h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-lg md:text-xl text-[var(--muted)] lowercase text-center"
-            >
-              afacerile cu care lucrăm
-            </motion.p>
           </motion.header>
         </div>
 

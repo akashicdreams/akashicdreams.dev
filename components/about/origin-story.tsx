@@ -83,7 +83,7 @@ export function OriginStory() {
                 >
                     numele vine
                     <br />
-                    <span style={{ color: '#AC8CFF' }}>dintr-un jurnal de vise</span>
+                    <span className="font-dream" style={{ color: '#AC8CFF' }}>dintr-un jurnal de vise</span>
                 </motion.h2>
 
                 <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-14 lg:gap-20 items-start">
@@ -107,7 +107,7 @@ export function OriginStory() {
                             scrii visele dimineață, începi să ți le amintești, iar când
                             ți le amintești bine poți ajunge să îți dai seama, în vis, că
                             visezi. asta înseamnă{' '}
-                            <span style={{ color: '#F5F3F7' }}>vis lucid</span>: ești
+                            <span className="font-dream" style={{ color: '#F5F3F7' }}>vis lucid</span>: ești
                             conștient că visezi și poți decide ce se întâmplă mai departe
                         </p>
                         <p style={{ color: '#F5F3F7' }}>

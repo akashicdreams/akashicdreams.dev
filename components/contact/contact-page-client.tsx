@@ -75,15 +75,6 @@ export function ContactPageClient() {
                         transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
                         className="flex flex-col items-center text-center"
                     >
-                        <motion.span
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.2 }}
-                            className="text-xs tracking-[0.4em] text-[var(--muted)] mb-8 lowercase font-semibold"
-                        >
-                            contact
-                        </motion.span>
-
                         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold lowercase tracking-tighter mb-8">
                             <motion.span
                                 initial={{ opacity: 0, y: 30 }}
@@ -91,26 +82,9 @@ export function ContactPageClient() {
                                 transition={{ duration: 0.8, delay: 0.3 }}
                                 className="block"
                             >
-                                contact
-                            </motion.span>
-                            <motion.span
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 0.5 }}
-                                className="block"
-                            >
-                                despre proiectul tău
+                                <span className="font-dream">visăm</span> împreună
                             </motion.span>
                         </h1>
-
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.8, delay: 0.7 }}
-                            className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
-                        >
-                            spune-ne ce ai în minte
-                        </motion.p>
                     </motion.div>
                 </div>
             </section>
@@ -160,9 +134,6 @@ export function ContactPageClient() {
                         transition={{ duration: 0.8 }}
                         className="flex flex-col items-center text-center mb-20 md:mb-28"
                     >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            scrie-ne
-                        </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
                             cum ne găsești
                         </h2>
@@ -288,11 +259,8 @@ export function ContactPageClient() {
                         transition={{ duration: 0.8 }}
                         className="flex flex-col items-center text-center mb-12"
                     >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold mb-6">
-                            locație
-                        </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter">
-                            ne găsești aici
+                            locație
                         </h2>
                     </motion.div>
 
@@ -316,44 +284,6 @@ export function ContactPageClient() {
                 </div>
             </section>
 
-            <SectionDivider />
-
-            {/* ─── RESPONSE TIME CTA ─── */}
-            <section className="relative py-32 md:py-44 overflow-hidden">
-                <div className="absolute inset-0">
-                    <MatrixRain opacity={0.03} speed={0.4} density={0.2} />
-                </div>
-
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]">
-                    <AsciiArtFigure shape="diamond" rows={20} cols={24} animSpeed={2200} />
-                </div>
-
-                <div className="relative z-10 flex justify-center px-8 md:px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                        className="text-center flex flex-col items-center"
-                    >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            ce urmează
-                        </span>
-                        <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-10">
-                            răspundem repede
-                        </h2>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
-                        >
-                            primești răspuns în 24 până la 48 de ore.
-                        </motion.p>
-                    </motion.div>
-                </div>
-            </section>
 
             <div className="h-20" aria-hidden="true" />
         </div>

@@ -592,3 +592,19 @@ select:focus-visible {
   background: color-mix(in oklch, var(--accent) 45%, transparent);
   color: var(--fg);
 }
+
+/* ───────────────────────────────────────────────
+   Instrument Serif, italic, for single words that
+   carry the dream side of the brand. Rajdhani is
+   squared and technical; this is its opposite, so
+   the two together read as a decision. Not for
+   body copy.
+   ─────────────────────────────────────────────── */
+.font-dream {
+  font-family: var(--font-serif), 'Instrument Serif', ui-serif, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  /* the serif sits optically smaller next to Rajdhani at the same size */
+  font-size: 1.08em;
+}

@@ -35,7 +35,7 @@ export function WhoWeAre() {
                         <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] text-[clamp(2.2rem,6vw,4.5rem)]">
                             numele vine dintr-un
                             <br />
-                            <span style={{ color: '#AC8CFF' }}>jurnal de vise</span>
+                            <span className="font-dream" style={{ color: '#AC8CFF' }}>jurnal de vise</span>
                         </h2>
 
                         <p className="text-lg md:text-2xl leading-relaxed lowercase text-[var(--inverse-muted)]">

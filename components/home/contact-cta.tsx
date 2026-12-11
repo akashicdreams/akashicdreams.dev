@@ -42,7 +42,7 @@ export function ContactCTA() {
                         contact
                     </p>
                     <h2 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.95] whitespace-nowrap text-[clamp(1.7rem,5.4vw,4.5rem)]">
-                        hai să visăm împreună
+                        hai să <span className="font-dream">visăm</span> împreună
                     </h2>
                 </motion.div>
 

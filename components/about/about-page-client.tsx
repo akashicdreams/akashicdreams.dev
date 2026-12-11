@@ -276,7 +276,7 @@ export function AboutPageClient() {
                         className="text-center flex flex-col items-center"
                     >
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-10">
-                            hai să visăm împreună
+                            hai să <span className="font-dream">visăm</span> împreună
                         </h2>
                         <p className="text-lg text-[var(--muted)] lowercase mb-14 max-w-md">
                             spune-mi ce ai în cap și îți arăt o primă variantă în câteva zile
@@ -287,7 +287,7 @@ export function AboutPageClient() {
                             strength={0.4}
                             className="font-display !px-14 !py-5 !text-lg"
                         >
-                            hai să vorbim
+                            contact
                         </MagneticButton>
                     </motion.div>
                 </div>
