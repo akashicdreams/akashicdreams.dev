@@ -81,21 +81,9 @@ function ClientPanel({
                 {/* the claim */}
                 <div className="min-w-0">
 
-                    <h3 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mb-7">
+                    <h3 className="font-display font-bold lowercase tracking-[-0.04em] leading-[0.9] text-[clamp(2.25rem,7vw,4.25rem)] mb-8">
                         {client.name}
                     </h3>
-
-                    <div className="flex flex-wrap gap-2 mb-9">
-                        {client.services.map((s) => (
-                            <span
-                                key={s.serviceSlug}
-                                className="px-3.5 py-1.5 rounded-full text-xs lowercase tracking-wide"
-                                style={{ border: `1px solid ${panel.line}`, color: panel.soft }}
-                            >
-                                {s.serviceTitle}
-                            </span>
-                        ))}
-                    </div>
 
                     {client.website ? (
                         <a

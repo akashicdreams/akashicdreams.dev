@@ -55,7 +55,6 @@ export function ContactForm() {
                     type="text"
                     id="name"
                     required
-                    placeholder="cum te cheamă"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="field"
@@ -70,7 +69,6 @@ export function ContactForm() {
                     type="email"
                     id="email"
                     required
-                    placeholder="adresa ta de email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="field"
@@ -84,7 +82,6 @@ export function ContactForm() {
                 <textarea
                     id="message"
                     required
-                    placeholder="spune-mi ce ai în cap"
                     rows={7}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}

@@ -34,6 +34,12 @@ function SectionDivider() {
     return <div className="section-divider" />;
 }
 
+const CONTACT_ITEMS = [
+    { label: 'email', value: 'admin@akashicdreams.dev', href: 'mailto:admin@akashicdreams.dev', external: false, wide: true },
+    { label: 'telefon', value: '+40 741 963 166', href: 'tel:+40741963166', external: false, wide: false },
+    { label: 'adresă', value: 'strada plopului 2h, sângeorz-băi', href: 'https://maps.app.goo.gl/TjjrN1sErVWQexCAA', external: true, wide: false },
+] as const;
+
 export function ContactPageClient() {
     return (
         <div className="min-h-screen overflow-hidden">
@@ -146,92 +152,63 @@ export function ContactPageClient() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.2 }}
-                            className="flex flex-col justify-center"
+                            className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start"
                         >
-                            <div className="space-y-12">
-                                <motion.div
+                            {CONTACT_ITEMS.map((item, i) => (
+                                <motion.a
+                                    key={item.label}
+                                    href={item.href}
+                                    target={item.external ? '_blank' : undefined}
+                                    rel={item.external ? 'noopener noreferrer' : undefined}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: 0.3 }}
+                                    transition={{ duration: 0.5, delay: 0.3 + i * 0.08 }}
+                                    className={`group block rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5 ${item.wide ? 'sm:col-span-2' : ''}`}
+                                    style={{
+                                        background: 'color-mix(in oklch, var(--fg) 4%, transparent)',
+                                        border: '1px solid color-mix(in oklch, var(--fg) 12%, transparent)',
+                                    }}
                                 >
-                                    <h3 className="text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-4 font-semibold">
-                                        email
-                                    </h3>
-                                    <a
-                                        href="mailto:admin@akashicdreams.dev"
-                                        className="text-xl hover:opacity-70 transition-opacity"
-                                    >
-                                        admin@akashicdreams.dev
-                                    </a>
-                                </motion.div>
+                                    <span className="block text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-3 font-semibold">
+                                        {item.label}
+                                    </span>
+                                    <span className="block text-lg lowercase leading-snug break-words transition-colors duration-300 group-hover:text-[var(--accent)]">
+                                        {item.value}
+                                    </span>
+                                </motion.a>
+                            ))}
 
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: 0.4 }}
-                                >
-                                    <h3 className="text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-4 font-semibold">
-                                        telefon
-                                    </h3>
-                                    <a
-                                        href="tel:+40741963166"
-                                        className="text-xl hover:opacity-70 transition-opacity"
-                                    >
-                                        +40 741 963 166
-                                    </a>
-                                </motion.div>
-
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: 0.5 }}
-                                >
-                                    <h3 className="text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-4 font-semibold">
-                                        adresă
-                                    </h3>
-                                    <a
-                                        href="https://maps.app.goo.gl/TjjrN1sErVWQexCAA"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-xl hover:opacity-70 transition-opacity lowercase"
-                                    >
-                                        strada plopului 2h, sângeorz-băi, românia
-                                    </a>
-                                </motion.div>
-
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: 0.6 }}
-                                >
-                                    <h3 className="text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-5 font-semibold">
-                                        social
-                                    </h3>
-                                    <div className="flex items-center gap-5">
-                                        {socialLinks.map((link, i) => (
-                                            <motion.a
-                                                key={link.label}
-                                                href={link.href}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                initial={{ opacity: 0, scale: 0.8 }}
-                                                whileInView={{ opacity: 1, scale: 1 }}
-                                                viewport={{ once: true }}
-                                                transition={{ duration: 0.4, delay: 0.7 + i * 0.1 }}
-                                                whileHover={{ scale: 1.15, y: -2 }}
-                                                className="w-11 h-11 flex items-center justify-center border border-[var(--border)] rounded-sm hover:border-[var(--fg)] transition-colors duration-300"
-                                                aria-label={link.label}
-                                            >
-                                                <link.icon className="w-5 h-5" />
-                                            </motion.a>
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            </div>
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.6 }}
+                                className="sm:col-span-2 rounded-2xl p-6"
+                                style={{
+                                    background: 'color-mix(in oklch, var(--fg) 4%, transparent)',
+                                    border: '1px solid color-mix(in oklch, var(--fg) 12%, transparent)',
+                                }}
+                            >
+                                <span className="block text-xs tracking-[0.3em] text-[var(--muted)] lowercase mb-4 font-semibold">
+                                    social
+                                </span>
+                                <div className="flex items-center gap-3">
+                                    {socialLinks.map((link) => (
+                                        <motion.a
+                                            key={link.label}
+                                            href={link.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            whileHover={{ scale: 1.1, y: -2 }}
+                                            className="w-11 h-11 flex items-center justify-center rounded-full border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-300"
+                                            aria-label={link.label}
+                                        >
+                                            <link.icon className="w-5 h-5" />
+                                        </motion.a>
+                                    ))}
+                                </div>
+                            </motion.div>
                         </motion.div>
 
                         {/* Contact Form */}

@@ -89,16 +89,14 @@ export function WhoWeAre() {
                         whileHover={{ rotate: 0, scale: 1.02 }}
                         className="lg:col-span-6"
                     >
+                        <figure>
                         <div
-                            className="overflow-hidden rounded-xl p-2"
+                            className="overflow-hidden rounded-xl"
                             style={{
-                                background:
-                                    'linear-gradient(145deg, rgba(172,140,255,0.22), rgba(138,74,243,0.10))',
-                                border: '1px solid rgba(172,140,255,0.28)',
+                                border: '1px solid rgba(245,243,247,0.14)',
                                 boxShadow: '0 40px 80px -24px rgba(0,0,0,0.75)',
                             }}
                         >
-                            <div className="overflow-hidden rounded-lg">
                             <Image
                                 src="/images/dream-journal/jurnal.webp"
                                 alt="visele înregistrate în akashic dreams, cele lucide colorate"
@@ -107,8 +105,14 @@ export function WhoWeAre() {
                                 className="w-full h-auto block"
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                             />
-                            </div>
                         </div>
+                        <figcaption
+                            className="mt-3 text-xs lowercase tracking-[0.15em]"
+                            style={{ color: 'rgba(245,243,247,0.45)' }}
+                        >
+                            visele, colorate după cât de lucide erau
+                        </figcaption>
+                        </figure>
                     </motion.div>
                 </div>
             </div>

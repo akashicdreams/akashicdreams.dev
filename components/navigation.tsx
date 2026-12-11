@@ -106,7 +106,7 @@ export function Navigation() {
                         href="/contact"
                         variant="solid"
                         strength={0.25}
-                        className="font-display !px-7 !py-2.5 !text-base"
+                        className="font-display !px-6 !py-2 !text-sm"
                     >
                         contact
                     </MagneticButton>
