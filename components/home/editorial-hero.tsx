@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { MagneticButton } from '@/components/ui/magnetic-button';
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Logo3DGate } from '@/components/ui/logo-3d-gate';
@@ -99,18 +100,12 @@ export function EditorialHero() {
                             transition={{ duration: 0.7, delay: 0.72 }}
                             className="flex flex-wrap items-center gap-4 mt-10"
                         >
-                            <Link
-                                href="/contact"
-                                className="group relative font-display px-8 py-4 rounded-full text-lg lowercase tracking-wide overflow-hidden bg-[var(--fg)] text-[var(--bg)] transition-transform duration-300 hover:scale-[1.03]"
-                            >
-                                <span className="relative z-10">hai să vorbim</span>
-                            </Link>
-                            <Link
-                                href="/portfolio"
-                                className="font-display px-8 py-4 rounded-full text-lg lowercase tracking-wide border border-[var(--border)] hover:border-[var(--fg)] transition-colors duration-300"
-                            >
+                            <MagneticButton href="/contact" variant="solid" className="font-display text-lg">
+                                hai să vorbim
+                            </MagneticButton>
+                            <MagneticButton href="/portfolio" variant="ghost" className="font-display text-lg">
                                 vezi ce-am construit
-                            </Link>
+                            </MagneticButton>
                         </motion.div>
                     </div>
 

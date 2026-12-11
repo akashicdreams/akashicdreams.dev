@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { MatrixRain } from '@/components/ui/matrix-rain';
 import { FloatingParticles } from '@/components/ui/floating-particles';
 import { AsciiArtFigure } from '@/components/ui/ascii-figure';
+import { OriginStory } from './origin-story';
 
 const team = [
     {
@@ -107,7 +108,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.7 }}
                             className="text-lg md:text-xl text-[var(--muted)] lowercase max-w-lg leading-relaxed"
                         >
-                            akashic dreams e de unde vine numele sub care lucrez. în spatele lui sunt eu, adi, din sângeorz-băi.
+                            sunt adi.
                         </motion.p>
                     </motion.div>
                 </div>
@@ -131,7 +132,7 @@ export function AboutPageClient() {
                             cine sunt
                         </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-16">
-                            un om, nu o firmă
+                            o firmă dintr-un vis
                         </h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -140,7 +141,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.2 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
                         >
-                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, de la cap la coadă, pentru afaceri din bistrița-năsăud.
+                            fac site-uri, aplicații, identități vizuale, poze, video și social media. singur, pentru oameni care vor ceva făcut cum trebuie, oriunde ar fi
                         </motion.p>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -149,7 +150,7 @@ export function AboutPageClient() {
                             transition={{ duration: 0.8, delay: 0.4 }}
                             className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--fg)] font-light"
                         >
-                            asta înseamnă că nu coordonezi un programator, o firmă de social media și un fotograf separat. vorbești cu un singur om, care le face pe toate și le ține în aceeași direcție.
+                            asta înseamnă că nu coordonezi un programator, o firmă de social media și un fotograf separat. vorbești cu un singur om, care le face pe toate și le ține în aceeași direcție
                         </motion.p>
                     </motion.div>
                 </div>
@@ -157,53 +158,7 @@ export function AboutPageClient() {
 
             <SectionDivider />
 
-            {/* ─── WHO WE ARE ─── */}
-            <section className="relative section-pad overflow-hidden">
-                <div className="absolute inset-0">
-                    <MatrixRain opacity={0.03} speed={0.4} density={0.2} />
-                </div>
-                <FloatingParticles count={12} minSize={1} maxSize={3} />
-
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]">
-                    <AsciiArtFigure shape="diamond" rows={25} cols={30} animSpeed={2500} />
-                </div>
-
-                <div className="relative z-10 flex justify-center px-8 md:px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1 }}
-                        className="text-center"
-                        style={{ maxWidth: '56rem' }}
-                    >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            de unde vine numele
-                        </span>
-                        <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-16">
-                            a început cu un jurnal de vise
-                        </h2>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--muted)] mb-10"
-                        >
-                            prin ultimii ani de liceu am început să citesc despre meditație, vise lucide și proiecție astrală. acolo am dat peste &ldquo;akashic records&rdquo;, o bibliotecă în care ar fi scris tot ce s-a întâmplat vreodată. mi-a rămas în cap.
-                        </motion.p>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.4 }}
-                            className="text-lg md:text-2xl lowercase leading-relaxed text-[var(--fg)] font-light"
-                        >
-                            în clasa a 12-a, la liviu rebreanu, aveam de făcut atestatul la informatică. tocmai învățasem php și sql, așa că am construit un jurnal de vise: îți notai visele, le dădeai notă la claritate, la somn și la starea de dimineață, iar cele lucide apăreau colorate. l-am numit akashic dreams. a fost primul meu proiect și așa am intrat în IT. numele a rămas.
-                        </motion.p>
-                    </motion.div>
-                </div>
-            </section>
+            <OriginStory />
 
             <SectionDivider />
 
@@ -320,14 +275,11 @@ export function AboutPageClient() {
                         transition={{ duration: 0.8 }}
                         className="text-center flex flex-col items-center"
                     >
-                        <span className="text-xs tracking-[0.4em] text-[var(--muted)] lowercase font-semibold block mb-10">
-                            mai departe
-                        </span>
                         <h2 className="text-4xl md:text-6xl font-bold lowercase tracking-tighter mb-10">
                             hai să visăm împreună
                         </h2>
                         <p className="text-lg text-[var(--muted)] lowercase mb-14 max-w-md">
-                            spune-mi ce ai în cap și pornim de la un mock.
+                            spune-mi ce ai în cap și îți arăt o primă variantă în câteva zile
                         </p>
                         <Link
                             href="/contact"

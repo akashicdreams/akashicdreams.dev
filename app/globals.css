@@ -535,3 +535,53 @@ select:focus-visible {
 
 [data-theme="light"] .footer-logo-dark  { display: none;  }
 [data-theme="light"] .footer-logo-light { display: block; }
+
+/* ───────────────────────────────────────────────
+   Violet, used as a material rather than a dab of
+   colour on a link. The 2022 dream journal was
+   purple end to end; this brings that back.
+   ─────────────────────────────────────────────── */
+
+/* soft bloom to drop behind a section */
+.violet-bloom {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0.26;
+}
+
+[data-theme="light"] .violet-bloom {
+  opacity: 0.16;
+}
+
+/* a rule that fades violet in from the left */
+.accent-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    color-mix(in oklch, var(--accent) 35%, transparent) 40%,
+    transparent 100%
+  );
+}
+
+/* text that picks up the accent on hover, from the left */
+.accent-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accent-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* selection should feel like the brand, not the browser */
+::selection {
+  background: color-mix(in oklch, var(--accent) 45%, transparent);
+  color: var(--fg);
+}

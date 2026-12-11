@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MagneticButton } from '@/components/ui/magnetic-button';
 import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { motion } from 'framer-motion';
@@ -104,15 +105,14 @@ export function Navigation() {
                 {/* Right: theme toggle + contact CTA */}
                 <div className="hidden md:flex items-center justify-self-end gap-6">
                     <ThemeToggle />
-                    <Link
+                    <MagneticButton
                         href="/contact"
-                        className="group relative font-display px-7 py-2.5 border border-[var(--fg)] rounded-full text-base lowercase tracking-wide overflow-hidden transition-colors duration-400"
+                        variant="solid"
+                        strength={0.25}
+                        className="font-display !px-7 !py-2.5 !text-base"
                     >
-                        <span className="relative z-10 group-hover:text-[var(--bg)] transition-colors duration-400">
-                            contact
-                        </span>
-                        <span className="absolute inset-0 bg-[var(--fg)] scale-y-0 group-hover:scale-y-100 transition-transform duration-400 origin-bottom" />
-                    </Link>
+                        contact
+                    </MagneticButton>
                 </div>
 
                 {/* Mobile: theme toggle + burger */}
